@@ -1,0 +1,31 @@
+Title: Late Shift
+Artist: Practice Song
+Key: Am
+Capo: 2
+
+# ChordPro-style sample so inline [Am] chords also render.
+
+[Intro]
+[Am]  [F]  [C]  [G]
+
+[Verse]
+[Am]Coffee cooling by the [F]register light
+[C]Last bus humming through the [G]edge of night
+[Am]I keep the changes slow and [F]clean
+[C]Same four shapes, a quieter [G]scene
+
+[Chorus]
+[F]Stay with the pulse, [C]don't rush the bar
+[G]Let the bass note tell you [Am]where you are
+[F]One more chorus, [C]then we are through
+[G]Late shift ending, [Am]back to you
+
+[Bridge]
+[Dm]Count it out, [Am]one and two
+[F]Lift the finger, [E]land it true
+
+[Chorus]
+[F]Stay with the pulse, [C]don't rush the bar
+[G]Let the bass note tell you [Am]where you are
+[F]One more chorus, [C]then we are through
+[G]Late shift ending, [Am]back to you
