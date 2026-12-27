@@ -212,7 +212,7 @@ function SongView({ song }: { song: ParsedSong }) {
             </div>
             <Button variant={scrolling ? "secondary" : "outline"} size="sm" onClick={() => setScrolling((value) => !value)}>
               {scrolling ? <Pause /> : <Play />}
-              {scrolling ? "Pause scroll" : "Auto-scroll"}
+              {scrolling ? "Pause" : "Auto-scroll"}
             </Button>
           </div>
         </div>
