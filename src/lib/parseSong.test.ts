@@ -69,12 +69,56 @@ G
 Tumble out of bed
 `,
   )
-  assert.equal(song.meta.capo, "3rd fret")
+  assert.equal(song.meta.capo, "3")
   const pair = song.lines.find((line) => line.type === "pair" && line.lyrics.includes("give me a home"))
   assert.ok(pair && pair.type === "pair")
   assert.match(pair.chords, /D/)
   assert.match(pair.chords, /Gm/)
   assert.equal(song.lines.some((line) => line.type === "section" && /verse i/i.test(line.text)), true)
+})
+
+test("normalizes capo spellings to a fret number", () => {
+  const cases: Array<[string, string]> = [
+    ["Capo II", "2"],
+    ["CAPO: II", "2"],
+    ["capo 2nd fret", "2"],
+    ["Capo 2nd fret.", "2"],
+    ["Capo second fret", "2"],
+    ["Capo on second fret:", "2"],
+    ["Capo two", "2"],
+    ["Capo 3rd fret", "3"],
+    ["Capo: 4", "4"],
+    ["Capo IV", "4"],
+    ["Capo fifth fret", "5"],
+  ]
+  for (const [header, fret] of cases) {
+    const song = parseSong("capo-spellings.txt", `Title: Capo Spellings\n${header}\n\nG\nPractice line\n`)
+    assert.equal(song.meta.capo, fret, header)
+    assert.equal(
+      song.lines.some((line) => line.type === "lyrics" && /capo/i.test(line.lyrics)),
+      false,
+      header,
+    )
+  }
+})
+
+test("hides a repeated capo line in the chart body", () => {
+  const song = parseSong(
+    "capo-repeat.txt",
+    `Title: Capo Repeat
+Capo 2nd fret
+
+[Verse]
+Capo II
+G
+Practice line
+`,
+  )
+  assert.equal(song.meta.capo, "2")
+  assert.equal(
+    song.lines.some((line) => line.type === "lyrics" && /capo/i.test(line.lyrics)),
+    false,
+  )
 })
 
 test("reads capo headers and labeled progressions", () => {

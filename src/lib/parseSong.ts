@@ -106,8 +106,10 @@ export function parseSong(fileName: string, source: string): ParsedSong {
     }
 
     const capoMatch = trimmed.match(CAPO_LINE)
-    if (capoMatch && !meta.capo) {
-      meta.capo = cleanCapo(capoMatch[1])
+    if (capoMatch) {
+      if (!meta.capo) {
+        meta.capo = cleanCapo(capoMatch[1])
+      }
       continue
     }
 
@@ -188,12 +190,90 @@ function looksLikeTitle(line: string, fileTitle: string): boolean {
   return compact(trimmed) === compact(fileTitle) || compact(fileTitle).includes(compact(trimmed))
 }
 
+const CAPO_NONE = /^(?:no(?:\s+capo)?|none|without(?:\s+a)?\s+capo|0)$/i
+const CAPO_FILLER = /^(?:on|at|the|a|fret|frets|position)$/i
+const CAPO_NUMBER_WORDS: Record<string, number> = {
+  one: 1,
+  first: 1,
+  two: 2,
+  second: 2,
+  three: 3,
+  third: 3,
+  four: 4,
+  fourth: 4,
+  five: 5,
+  fifth: 5,
+  six: 6,
+  sixth: 6,
+  seven: 7,
+  seventh: 7,
+  eight: 8,
+  eighth: 8,
+  nine: 9,
+  ninth: 9,
+  ten: 10,
+  tenth: 10,
+  eleven: 11,
+  eleventh: 11,
+  twelve: 12,
+  twelfth: 12,
+}
+const CAPO_ROMAN: Record<string, number> = {
+  i: 1,
+  ii: 2,
+  iii: 3,
+  iv: 4,
+  v: 5,
+  vi: 6,
+  vii: 7,
+  viii: 8,
+  ix: 9,
+  x: 10,
+  xi: 11,
+  xii: 12,
+}
+
 function cleanCapo(value: string): string {
-  const cleaned = value.replace(/[:.]+$/, "").trim()
-  if (/^(no capo|none|0)$/i.test(cleaned)) {
+  const cleaned = value.replace(/[:.]+$/g, "").trim()
+  if (!cleaned || CAPO_NONE.test(cleaned)) {
     return ""
   }
-  return cleaned
+  const fret = parseCapoFret(cleaned)
+  return fret === null ? cleaned : String(fret)
+}
+
+function parseCapoFret(value: string): number | null {
+  const tokens = value
+    .toLowerCase()
+    .replace(/[:.,;()]/g, " ")
+    .split(/\s+/)
+    .filter((token) => token && !CAPO_FILLER.test(token))
+
+  if (tokens.length === 0) {
+    return null
+  }
+
+  const numbers = tokens.map(parseCapoToken)
+  if (numbers.some((fret) => fret === null)) {
+    return null
+  }
+  const unique = [...new Set(numbers)]
+  return unique.length === 1 ? unique[0] : null
+}
+
+function parseCapoToken(token: string): number | null {
+  const ordinal = token.match(/^(\d+)(?:st|nd|rd|th)?$/)
+  if (ordinal) {
+    const fret = Number(ordinal[1])
+    return fret >= 1 && fret <= 12 ? fret : null
+  }
+  if (token in CAPO_NUMBER_WORDS) {
+    return CAPO_NUMBER_WORDS[token]
+  }
+  if (token in CAPO_ROMAN) {
+    return CAPO_ROMAN[token]
+  }
+  return null
 }
 
 function hasInlineChords(line: string): boolean {

@@ -41,7 +41,7 @@ function SongIndex() {
       return songs
     }
     return songs.filter((song) =>
-      [song.meta.title, song.meta.artist, song.meta.key, song.fileName]
+      [song.meta.title, song.meta.key, song.fileName]
         .join(" ")
         .toLowerCase()
         .includes(needle),
@@ -70,7 +70,7 @@ function SongIndex() {
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search title or artist"
+          placeholder="Search title or key"
           className="h-11 pl-9"
           aria-label="Search songs"
         />
@@ -79,7 +79,7 @@ function SongIndex() {
       {filtered.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border px-4 py-12 text-center">
           <p className="font-medium">No songs match that search.</p>
-          <p className="mt-1 text-sm text-muted-foreground">Try a title, artist, or key like Am.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Try a title or key like Am.</p>
         </div>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -89,13 +89,8 @@ function SongIndex() {
                 href={`#/song/${song.id}`}
                 className="block rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50 hover:bg-accent"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h2 className="font-heading text-lg">{song.meta.title}</h2>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {song.meta.artist || "Unknown artist"}
-                    </p>
-                  </div>
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="font-heading text-lg">{song.meta.title}</h2>
                   <div className="flex flex-wrap justify-end gap-1.5">
                     {song.meta.key ? <Badge variant="outline">{song.meta.key}</Badge> : null}
                     {song.meta.capo ? <Badge variant="secondary">Capo {song.meta.capo}</Badge> : null}
@@ -157,7 +152,6 @@ function SongView({ song }: { song: ParsedSong }) {
             </Button>
             <div className="min-w-0 flex-1">
               <h1 className="truncate font-heading text-xl sm:text-2xl">{song.meta.title}</h1>
-              <p className="truncate text-sm text-muted-foreground">{song.meta.artist || "Unknown artist"}</p>
             </div>
             <div className="hidden items-center gap-1.5 sm:flex">
               {displayKey ? <Badge>{displayKey}</Badge> : null}

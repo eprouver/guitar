@@ -8,7 +8,7 @@ https://eprouver.github.io/guitar/
 
 ## Use it
 
-- Open the song list and search by title, artist, or key.
+- Open the song list and search by title or key.
 - Open a chart to see chords above the lyrics.
 - Transpose up or down, change type size, and auto-scroll while you play.
 
