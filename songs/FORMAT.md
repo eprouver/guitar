@@ -15,14 +15,15 @@ G              C
 Lyric line under the chords
 ```
 
-## Inline ChordPro
+## Inline chords
 
 ```
 [G]Lyric [C]line with [D]chords
+Oh(D) give me a home where the(G) buffalo roam
 ```
 
 ## Bare title
 
-If there are no `Title:` headers, the first non-chord line is treated as the title and the next line as the artist.
+If there are no `Title:` headers, a first line that matches the file name is treated as the title.
 
-Section labels can be `[Chorus]` or `Chorus:`.
+Section labels can be `[Chorus]`, `Chorus:`, or `VERSE I`.

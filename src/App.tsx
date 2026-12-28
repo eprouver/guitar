@@ -55,9 +55,9 @@ function SongIndex() {
           <p className="text-xs font-medium tracking-[0.22em] text-primary uppercase">Guitar songbook</p>
           <h1 className="mt-2 font-heading text-3xl tracking-tight sm:text-4xl">Chords and lyrics</h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            Open a chart, transpose it to the key you want, and play from the page. Add more songs as
+            Open a chart, transpose it, and play from the page. Search the library, then add more
             <code className="mx-1 rounded bg-muted px-1.5 py-0.5 text-foreground">.txt</code>
-            files in the <code className="rounded bg-muted px-1.5 py-0.5 text-foreground">songs</code> folder.
+            charts in the <code className="rounded bg-muted px-1.5 py-0.5 text-foreground">songs</code> folder.
           </p>
         </div>
         <Badge variant="secondary">
@@ -70,7 +70,7 @@ function SongIndex() {
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search title, artist, or key"
+          placeholder="Search title or artist"
           className="h-11 pl-9"
           aria-label="Search songs"
         />

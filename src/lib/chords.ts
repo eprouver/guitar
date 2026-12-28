@@ -26,29 +26,43 @@ const NOTE_INDEX: Record<string, number> = {
 }
 
 const CHORD_TOKEN =
-  /^(?:N\.?C\.?|[A-G](?:#|b)?(?:(?:maj|min|m|dim|aug|sus|add|M)|(?:\d+)|(?:sus[24])|(?:add\d+)|(?:maj7)|(?:m7b5)|(?:m7)|(?:dim7)|(?:aug7)|(?:7sus4)|(?:[#b]\d+)|[+°ø])*(?:\/[A-G](?:#|b)?)?)$/
+  /^(?:N\.?C\.?|[A-G](?:#|b)?(?:(?:maj|min|m|dim|aug|sus|add|M)|(?:\d+)|(?:sus[24])|(?:add\d+)|(?:maj7)|(?:m7b5)|(?:m7-5)|(?:m7)|(?:dim7)|(?:aug7)|(?:7sus4)|(?:7-5)|(?:[#b]\d+)|[+°ø])*(?:\/[A-G](?:#|b)?)?)$/i
 
-const CHORD_ROOT = /^([A-G](?:#|b)?)(.*)$/
+const CHORD_ROOT = /^([A-G](?:#|b)?)(.*)$/i
+
+export function normalizeChordToken(token: string): string {
+  return token.replace(/^[([]+/, "").replace(/[)\],.;:]+$/, "")
+}
 
 export function isChordToken(token: string): boolean {
-  return CHORD_TOKEN.test(token)
+  return CHORD_TOKEN.test(normalizeChordToken(token))
 }
 
 export function isChordLine(line: string): boolean {
-  const tokens = line.trim().split(/\s+/).filter(Boolean)
+  const tokens = normalizeChordLine(line).trim().split(/\s+/).filter(Boolean)
   if (tokens.length === 0) {
     return false
   }
 
   return tokens.every((token) => {
-    if (token === "|" || token === "-" || token === "%" || token === "/" ) {
+    if (token === "|" || token === "-" || token === "%" || token === "/" || token === ",") {
       return true
     }
     if (/^\(?x\d+\)?$/i.test(token) || /^\d+x$/i.test(token)) {
       return true
     }
+    if (/^\|+$/.test(token) || /^\|[A-G]/i.test(token) || /\|$/.test(token)) {
+      return token.split("|").filter(Boolean).every((part) => isChordToken(part) || part === "-")
+    }
     return isChordToken(token)
   })
+}
+
+export function normalizeChordLine(line: string): string {
+  return line
+    .replace(/\u00a0/g, " ")
+    .replace(/-(?=[A-G])/gi, "- ")
+    .replace(/,(?=\s*[A-G])/gi, " ")
 }
 
 export function prefersFlats(sample: string | undefined): boolean {
@@ -59,14 +73,19 @@ export function prefersFlats(sample: string | undefined): boolean {
 }
 
 export function transposeChord(chord: string, semitones: number, useFlats: boolean): string {
-  if (semitones === 0 || /^N\.?C\.?$/i.test(chord)) {
+  const normalized = normalizeChordToken(chord)
+  if (semitones === 0 || /^N\.?C\.?$/i.test(normalized)) {
     return chord
   }
 
-  const slash = chord.indexOf("/")
-  const main = slash === -1 ? chord : chord.slice(0, slash)
-  const bass = slash === -1 ? "" : chord.slice(slash + 1)
-  return `${transposeChordPart(main, semitones, useFlats)}${bass ? `/${transposeNote(bass, semitones, useFlats)}` : ""}`
+  const slash = normalized.indexOf("/")
+  const main = slash === -1 ? normalized : normalized.slice(0, slash)
+  const bass = slash === -1 ? "" : normalized.slice(slash + 1)
+  const transposed = `${transposeChordPart(main, semitones, useFlats)}${bass ? `/${transposeNote(bass, semitones, useFlats)}` : ""}`
+  if (chord.startsWith("(") && chord.endsWith(")")) {
+    return `(${transposed})`
+  }
+  return transposed
 }
 
 export function transposeNote(note: string, semitones: number, useFlats: boolean): string {
