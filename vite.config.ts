@@ -11,4 +11,12 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
+  server: {
+    host: "127.0.0.1",
+    allowedHosts: true,
+  },
+  preview: {
+    host: "127.0.0.1",
+    allowedHosts: true,
+  },
 })
