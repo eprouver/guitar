@@ -518,7 +518,6 @@ export function KaraokeView() {
         >
           {fly.id === "tarot" ? (
             <div className="tarot-badge-wrap">
-              <span className="tarot-stripe-peek" aria-hidden="true" />
               <span className="tarot-theme-badge">TAROT THEME</span>
               <img className={fly.reversed ? "is-reversed" : undefined} src={fly.src} alt={fly.value} />
             </div>

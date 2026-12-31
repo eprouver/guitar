@@ -97,7 +97,6 @@ export function HoloCard({ src, alt, children, onClick, disabled, reversed }: Ho
 
   return (
     <div className="tarot-badge-wrap">
-      <span className="tarot-stripe-peek" aria-hidden="true" />
       <span className="tarot-theme-badge">TAROT THEME</span>
       <div className={reversed ? "holo-scene is-reversed" : "holo-scene"}>
         <div

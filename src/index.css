@@ -134,12 +134,8 @@
 
 html.karaoke-open,
 body.karaoke-open {
-  background-color: #FFF9DB;
-  background-image:
-    radial-gradient(#0D0D0D 0.7px, transparent 0.8px),
-    linear-gradient(rgba(13, 13, 13, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(13, 13, 13, 0.08) 1px, transparent 1px);
-  background-size: 18px 18px, 36px 36px, 36px 36px;
+  background-color: #fff3b8;
+  background-image: none;
   color: #0D0D0D;
 }
 
@@ -154,7 +150,7 @@ body.karaoke-open {
   gap: 0.85rem;
   padding: 1rem 1rem 2rem;
   overflow-x: hidden;
-  background: #FFF9DB;
+  background: #fff3b8;
   color: #0D0D0D;
   font-family: "Space Grotesk", "Arial Black", sans-serif;
 }
@@ -162,7 +158,7 @@ body.karaoke-open {
 .karaoke-page .r-spikes {
   --spikeWidth: 18px;
   --spikeFrac: calc(var(--spikeWidth) * 2);
-  --bgColor: #D7E6F4;
+  --bgColor: #94e2ff;
   position: absolute;
   top: 0;
   right: 0;
@@ -211,7 +207,7 @@ body.karaoke-open {
   gap: 0.75rem;
   padding: 0.35rem 0.45rem 0.55rem;
   border-bottom: 4px solid #0D0D0D;
-  background: #FFF9DB;
+  background: transparent;
 }
 
 .karaoke-heading {
@@ -221,6 +217,7 @@ body.karaoke-open {
 
 .karaoke-kicker {
   margin: 0;
+  background: transparent;
   color: #0D0D0D;
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.75rem;
@@ -857,23 +854,6 @@ body.karaoke-open {
   position: relative;
   display: inline-flex;
   overflow: visible;
-}
-
-.tarot-stripe-peek {
-  position: absolute;
-  left: -0.85rem;
-  bottom: -0.55rem;
-  z-index: 0;
-  width: 2.6rem;
-  height: 1.15rem;
-  border: 2px solid #0D0D0D;
-  background: repeating-linear-gradient(
-    -45deg,
-    #0D0D0D 0 4px,
-    #FFFFFF 4px 8px
-  );
-  transform: rotate(-14deg);
-  pointer-events: none;
 }
 
 .holo-scene {
