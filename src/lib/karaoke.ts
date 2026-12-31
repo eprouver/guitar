@@ -124,31 +124,107 @@ export function progressionsForGenre(genre: Genre): Progression[] {
 export function generateKaraokePrompt(): KaraokePrompt {
   const genre = pick(GENRES)
   const progression = pick(progressionsForGenre(genre))
-  const key = keyForProgression(progression, pick([...KEYS]))
-  const character = pick(CHARACTERS)
-  const setting = pick(SETTINGS)
   const tarot = pick(TAROT)
-  const theme = pickTheme(tarot)
-  const nouns = pickTwoNouns()
-  const settingPhrase = formatSetting(setting)
-  const sentence = [
-    `${capitalize(indefinite(genre.name))} "${genre.name}" song`,
-    `about ${indefinite(character)} "${character}"`,
-    settingPhrase,
-    `who is thinking about "${theme}"`,
-    `and must mention "${nouns[0]}" and "${nouns[1]}"`,
-  ].join(" ") + "."
-
-  return {
+  return withSentence({
     genre,
     progression,
-    key,
-    character,
-    setting,
-    settingPhrase,
-    theme,
-    nouns,
+    key: keyForProgression(progression, pick([...KEYS])),
+    character: pick(CHARACTERS),
+    setting: pick(SETTINGS),
+    settingPhrase: "",
+    theme: pickTheme(tarot),
+    nouns: pickTwoNouns(),
     tarot,
+    sentence: "",
+  })
+}
+
+export function rerollGenre(prompt: KaraokePrompt): KaraokePrompt {
+  const genre = pickOther(GENRES, (item) => item.id === prompt.genre.id)
+  const progression = pick(progressionsForGenre(genre))
+  return withSentence({
+    ...prompt,
+    genre,
+    progression,
+    key: keyForProgression(progression, pick([...KEYS])),
+  })
+}
+
+export function rerollKey(prompt: KaraokePrompt): KaraokePrompt {
+  return withSentence({
+    ...prompt,
+    key: keyForProgression(prompt.progression, pickOther([...KEYS], (item) => keyForProgression(prompt.progression, item) === prompt.key)),
+  })
+}
+
+export function rerollProgression(prompt: KaraokePrompt): KaraokePrompt {
+  const progression = pickOther(progressionsForGenre(prompt.genre), (item) => item.id === prompt.progression.id)
+  return withSentence({
+    ...prompt,
+    progression,
+    key: keyForProgression(progression, pick([...KEYS])),
+  })
+}
+
+export function rerollTarot(prompt: KaraokePrompt): KaraokePrompt {
+  const tarot = pickOther(TAROT, (item) => item.name === prompt.tarot.name)
+  return withSentence({
+    ...prompt,
+    tarot,
+    theme: pickTheme(tarot),
+  })
+}
+
+export function rerollTheme(prompt: KaraokePrompt): KaraokePrompt {
+  return withSentence({
+    ...prompt,
+    theme: pickOther(prompt.tarot.keywords, (item) => item.toLowerCase() === prompt.theme).toLowerCase(),
+  })
+}
+
+export function setTheme(prompt: KaraokePrompt, theme: string): KaraokePrompt {
+  return withSentence({
+    ...prompt,
+    theme: theme.toLowerCase(),
+  })
+}
+
+export function rerollCharacter(prompt: KaraokePrompt): KaraokePrompt {
+  return withSentence({
+    ...prompt,
+    character: pickOther(CHARACTERS, (item) => item === prompt.character),
+  })
+}
+
+export function rerollSetting(prompt: KaraokePrompt): KaraokePrompt {
+  return withSentence({
+    ...prompt,
+    setting: pickOther(SETTINGS, (item) => item === prompt.setting),
+  })
+}
+
+export function rerollNoun(prompt: KaraokePrompt, index: 0 | 1): KaraokePrompt {
+  const other = prompt.nouns[index === 0 ? 1 : 0]
+  const next = pickOther(NOUNS, (item) => item === prompt.nouns[index] || item === other)
+  const nouns: [string, string] = index === 0 ? [next, prompt.nouns[1]] : [prompt.nouns[0], next]
+  return withSentence({
+    ...prompt,
+    nouns,
+  })
+}
+
+function withSentence(prompt: KaraokePrompt): KaraokePrompt {
+  const settingPhrase = formatSetting(prompt.setting)
+  const sentence = [
+    `${capitalize(indefinite(prompt.genre.name))} "${prompt.genre.name}" song`,
+    `about ${indefinite(prompt.character)} "${prompt.character}"`,
+    settingPhrase,
+    `who is thinking about "${prompt.theme}"`,
+    `and must mention "${prompt.nouns[0]}" and "${prompt.nouns[1]}"`,
+  ].join(" ") + "."
+  return {
+    ...prompt,
+    settingPhrase,
     sentence,
   }
 }
@@ -245,6 +321,11 @@ function padRank(rank: number | string): string {
 
 function pick<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)] as T
+}
+
+function pickOther<T>(items: T[], isCurrent: (item: T) => boolean): T {
+  const options = items.filter((item) => !isCurrent(item))
+  return pick(options.length > 0 ? options : items)
 }
 
 function keyRoot(key: string): string {

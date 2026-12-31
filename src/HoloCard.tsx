@@ -1,11 +1,14 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 
 type HoloCardProps = {
   src: string
   alt: string
+  children?: ReactNode
+  onClick?: () => void
+  disabled?: boolean
 }
 
-export function HoloCard({ src, alt }: HoloCardProps) {
+export function HoloCard({ src, alt, children, onClick, disabled }: HoloCardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
   const interactingRef = useRef(false)
   const idleStartRef = useRef(0)
@@ -93,10 +96,24 @@ export function HoloCard({ src, alt }: HoloCardProps) {
 
   return (
     <div className="holo-scene">
-      <div ref={cardRef} className="holo-card">
+      <div
+        ref={cardRef}
+        className="holo-card"
+        role={onClick ? "button" : undefined}
+        tabIndex={onClick && !disabled ? 0 : undefined}
+        aria-disabled={disabled || undefined}
+        onClick={disabled ? undefined : onClick}
+        onKeyDown={onClick && !disabled ? (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault()
+            onClick()
+          }
+        } : undefined}
+      >
         <img src={src} alt={alt} draggable={false} />
         <span className="holo-foil" aria-hidden="true" />
         <span className="holo-glare" aria-hidden="true" />
+        {children}
       </div>
     </div>
   )

@@ -136,7 +136,7 @@
   min-height: 100svh;
   width: 100%;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.85rem;
   padding: 1rem 1rem 2rem;
 }
 
@@ -175,9 +175,197 @@
 
 .karaoke-prompt {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   line-height: 1.35;
 }
+
+.karaoke-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(46, 112, 82, 0.55), transparent 58%),
+    linear-gradient(180deg, #1a4a38 0%, #143628 100%);
+  padding: 0.85rem;
+  box-shadow: inset 0 0 0 1px rgba(224, 195, 106, 0.18);
+}
+
+.karaoke-words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, minmax(4.4rem, auto));
+  grid-auto-flow: column;
+  gap: 0.55rem;
+}
+
+.word-card {
+  display: block;
+  min-height: 4.8rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 700px;
+}
+
+.word-card-face {
+  --tilt-x: 7deg;
+  --tilt-y: -8deg;
+  display: flex;
+  height: 100%;
+  min-height: 4.8rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.18rem;
+  border: 1px solid rgba(224, 195, 106, 0.42);
+  border-radius: 0.7rem;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 42%),
+    linear-gradient(180deg, #243656 0%, #1a2740 100%);
+  padding: 0.55rem 0.7rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 10px 16px rgba(0, 0, 0, 0.28);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+}
+
+.word-card:hover .word-card-face,
+.word-card:focus-visible .word-card-face {
+  border-color: #e0c36a;
+}
+
+.word-card:disabled {
+  cursor: default;
+}
+
+.prompt-card-label {
+  color: var(--primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.prompt-card-value {
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.karaoke-tarot-slot {
+  display: flex;
+  justify-content: center;
+}
+
+.deal-piece {
+  position: relative;
+  z-index: 1;
+  transform: translate(0, 0) rotate(0deg) scale(1);
+  transform-origin: center center;
+}
+
+.deal-piece.is-held {
+  z-index: 8;
+  transform: var(--deal-transform);
+  transition: none;
+}
+
+.karaoke-page.is-settling:not(.uses-vt) .deal-piece.is-settling {
+  z-index: 8;
+  transition: transform 460ms cubic-bezier(0.2, 0.75, 0.2, 1);
+  transition-delay: var(--deal-delay, 0ms);
+}
+
+.deal-piece.is-held .word-card-face,
+.deal-piece.is-settling .word-card-face,
+.deal-piece.is-held .holo-card,
+.deal-piece.is-settling .holo-card {
+  box-shadow: 0 22px 28px rgba(0, 0, 0, 0.4);
+}
+
+.karaoke-page.uses-vt .deal-piece {
+  transition: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(deal-genre),
+::view-transition-group(deal-character),
+::view-transition-group(deal-setting),
+::view-transition-group(deal-theme),
+::view-transition-group(deal-word-a),
+::view-transition-group(deal-word-b),
+::view-transition-group(deal-key),
+::view-transition-group(deal-tarot-name),
+::view-transition-group(deal-tarot) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+::view-transition-old(deal-genre),
+::view-transition-new(deal-genre),
+::view-transition-old(deal-character),
+::view-transition-new(deal-character),
+::view-transition-old(deal-setting),
+::view-transition-new(deal-setting),
+::view-transition-old(deal-theme),
+::view-transition-new(deal-theme),
+::view-transition-old(deal-word-a),
+::view-transition-new(deal-word-a),
+::view-transition-old(deal-word-b),
+::view-transition-new(deal-word-b),
+::view-transition-old(deal-key),
+::view-transition-new(deal-key),
+::view-transition-old(deal-tarot-name),
+::view-transition-new(deal-tarot-name),
+::view-transition-old(deal-tarot),
+::view-transition-new(deal-tarot) {
+  animation: none;
+  mix-blend-mode: normal;
+  height: 100%;
+  overflow: visible;
+}
+
+::view-transition-old(deal-genre),
+::view-transition-old(deal-character),
+::view-transition-old(deal-setting),
+::view-transition-old(deal-theme),
+::view-transition-old(deal-word-a),
+::view-transition-old(deal-word-b),
+::view-transition-old(deal-key),
+::view-transition-old(deal-tarot-name),
+::view-transition-old(deal-tarot) {
+  opacity: 0;
+}
+
+::view-transition-new(deal-genre),
+::view-transition-new(deal-character),
+::view-transition-new(deal-setting),
+::view-transition-new(deal-theme),
+::view-transition-new(deal-word-a),
+::view-transition-new(deal-word-b),
+::view-transition-new(deal-key),
+::view-transition-new(deal-tarot-name),
+::view-transition-new(deal-tarot) {
+  opacity: 1;
+}
+
+::view-transition-group(deal-genre) { animation-delay: var(--deal-delay-genre, 0ms); }
+::view-transition-group(deal-character) { animation-delay: var(--deal-delay-character, 0ms); }
+::view-transition-group(deal-setting) { animation-delay: var(--deal-delay-setting, 0ms); }
+::view-transition-group(deal-theme) { animation-delay: var(--deal-delay-theme, 0ms); }
+::view-transition-group(deal-word-a) { animation-delay: var(--deal-delay-word-a, 0ms); }
+::view-transition-group(deal-word-b) { animation-delay: var(--deal-delay-word-b, 0ms); }
+::view-transition-group(deal-key) { animation-delay: var(--deal-delay-key, 0ms); }
+::view-transition-group(deal-tarot-name) { animation-delay: var(--deal-delay-tarot-name, 0ms); }
+::view-transition-group(deal-tarot) { animation-delay: var(--deal-delay-tarot, 0ms); }
 
 .karaoke-music {
   display: flex;
@@ -187,18 +375,6 @@
   border-radius: var(--radius);
   background: var(--card);
   padding: 0.9rem 1rem;
-}
-
-.karaoke-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-}
-
-.karaoke-roman {
-  color: var(--muted-foreground);
-  font-size: 0.95rem;
 }
 
 .karaoke-chords {
@@ -237,19 +413,30 @@
   font-size: 0.9rem;
 }
 
+.karaoke-tempo-slider {
+  display: flex;
+  min-width: 12rem;
+  flex: 1;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.karaoke-tempo-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.karaoke-tempo-value {
+  min-width: 4.6rem;
+  color: var(--foreground);
+  font-weight: 700;
+}
+
 .karaoke-drums {
   height: 2.5rem;
   padding: 0 0.9rem;
-}
-
-.karaoke-tarot {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
-  padding: 0.9rem 1rem 1.1rem;
 }
 
 .karaoke-tarot-copy {
@@ -257,6 +444,10 @@
   min-width: 0;
   flex-direction: column;
   gap: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0.9rem 1rem 1.1rem;
 }
 
 .holo-scene {
@@ -281,6 +472,7 @@
   transform-style: preserve-3d;
   touch-action: none;
   background: #1a140c;
+  cursor: pointer;
 }
 
 .holo-card img {
@@ -316,7 +508,36 @@
   mix-blend-mode: screen;
 }
 
-.karaoke-tarot h2 {
+.holo-keywords {
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0.45rem;
+  left: 0.45rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.holo-keyword {
+  border: 1px solid rgba(243, 239, 230, 0.45);
+  border-radius: 999px;
+  background: rgba(16, 24, 42, 0.82);
+  padding: 0.18rem 0.5rem;
+  color: #f3efe6;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.holo-keyword.is-active {
+  border-color: #e0c36a;
+  background: #e0c36a;
+  color: #1a140c;
+}
+
+.karaoke-tarot-copy h2 {
   margin: 0.2rem 0 0;
   font-size: 1.4rem;
 }
@@ -326,14 +547,7 @@
   color: var(--muted-foreground);
 }
 
-.karaoke-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 0.75rem;
-}
-
-.karaoke-tarot h3 {
+.karaoke-tarot-copy h3 {
   margin: 0 0 0.35rem;
   color: var(--primary);
   font-size: 0.8rem;
@@ -341,12 +555,12 @@
   text-transform: uppercase;
 }
 
-.karaoke-tarot ul {
+.karaoke-tarot-copy ul {
   margin: 0;
   padding-left: 1.1rem;
 }
 
-.karaoke-tarot li {
+.karaoke-tarot-copy li {
   margin: 0.15rem 0;
 }
 
@@ -355,70 +569,82 @@
   gap: 0.9rem;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .deal-piece,
+  .word-card-face,
+  .holo-card {
+    transition: none;
+  }
+}
+
 @media (min-width: 1100px) and (min-height: 700px) {
   .karaoke-page {
     height: 100vh;
     height: 100svh;
     overflow: hidden;
-    gap: 0.85rem;
-    padding: 1.1rem 1.6rem 1.2rem;
+    gap: 0.55rem;
+    padding: 0.85rem 1.4rem 0.9rem;
+  }
+
+  .karaoke-page.is-dealing {
+    overflow: visible;
   }
 
   .karaoke-heading h1 {
-    font-size: 2.35rem;
+    font-size: 2.1rem;
   }
 
   .karaoke-generate {
-    height: 4rem;
-    min-width: 12rem;
-    font-size: 1.45rem;
-  }
-
-  .karaoke-back,
-  .karaoke-step {
-    width: 2.75rem;
-    height: 2.75rem;
+    height: 3.4rem;
+    min-width: 11rem;
+    font-size: 1.3rem;
   }
 
   .karaoke-prompt {
-    font-size: 1.85rem;
-    line-height: 1.3;
+    font-size: 1.28rem;
+    line-height: 1.28;
   }
 
-  .karaoke-chords {
-    font-size: 2.15rem;
-  }
-
-  .karaoke-roman,
-  .karaoke-tempo,
-  .karaoke-transpose span {
-    font-size: 1.15rem;
-  }
-
-  .karaoke-drums {
-    height: 3rem;
-    font-size: 1.1rem;
-  }
-
-  .karaoke-tarot {
-    min-height: 0;
-    flex: 1;
+  .karaoke-stage {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1.1rem 1.4rem;
-    overflow: hidden;
+    grid-template-columns: auto auto minmax(12rem, 1fr);
     align-items: stretch;
+    justify-content: space-between;
+    gap: 1rem 1.2rem;
+    min-height: 0;
+    padding: 0.85rem 1rem;
   }
 
-  .holo-scene {
+  .karaoke-words {
+    grid-column: 1 / 3;
+    grid-template-columns: 17.5rem 17.5rem;
+    min-height: 0;
+    gap: 0.65rem;
+  }
+
+  .word-card,
+  .word-card-face {
+    min-height: 5.5rem;
+  }
+
+  .prompt-card-label {
+    font-size: 0.78rem;
+  }
+
+  .prompt-card-value {
+    font-size: 1.45rem;
+  }
+
+  .karaoke-tarot-slot {
+    grid-column: 3;
+    grid-row: 1;
     align-items: center;
-    height: 100%;
+    justify-content: center;
   }
 
   .holo-card {
     width: auto;
-    height: calc(100% - 0.4rem);
-    max-height: calc(100% - 0.4rem);
+    height: 22.5rem;
   }
 
   .holo-card img {
@@ -426,29 +652,44 @@
     height: 100%;
   }
 
-  .karaoke-tarot-copy,
-  .karaoke-tarot-intro,
-  .karaoke-meanings {
-    min-height: 0;
+  .karaoke-chords {
+    font-size: 1.7rem;
+  }
+
+  .karaoke-tempo,
+  .karaoke-transpose span,
+  .karaoke-tempo-slider,
+  .karaoke-tempo-value {
+    font-size: 1.05rem;
+  }
+
+  .karaoke-drums {
+    height: 2.7rem;
+    font-size: 1.05rem;
   }
 
   .karaoke-tarot-copy {
+    min-height: 0;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: 0.8rem 1.1rem;
     overflow: hidden;
+    padding: 0.7rem 0.95rem;
   }
 
-  .karaoke-tarot h2 {
-    font-size: 1.85rem;
+  .karaoke-tarot-copy h2 {
+    font-size: 1.45rem;
   }
 
   .karaoke-suit,
-  .karaoke-tarot li {
-    font-size: 1.12rem;
-    line-height: 1.35;
+  .karaoke-tarot-copy li {
+    font-size: 0.98rem;
+    line-height: 1.28;
   }
 
   .karaoke-meanings {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    display: contents;
   }
 }
+
