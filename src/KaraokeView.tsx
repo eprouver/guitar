@@ -318,13 +318,7 @@ export function KaraokeView() {
         fly ? "is-flying" : "",
       ].filter(Boolean).join(" ")}
     >
-      <div className="karaoke-confetti" aria-hidden="true">
-        <span className="confetti-squiggle" />
-        <span className="confetti-tri confetti-tri-a" />
-        <span className="confetti-tri confetti-tri-b" />
-        <span className="confetti-plus confetti-plus-a" />
-        <span className="confetti-plus confetti-plus-b" />
-      </div>
+      <div className="r-spikes" aria-hidden="true" />
       <header className="karaoke-header">
         <Button
           variant="ghost"

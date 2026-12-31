@@ -159,99 +159,49 @@ body.karaoke-open {
   font-family: "Space Grotesk", "Arial Black", sans-serif;
 }
 
-.karaoke-confetti {
+.karaoke-page .r-spikes {
+  --spikeWidth: 18px;
+  --spikeFrac: calc(var(--spikeWidth) * 2);
+  --bgColor: #D7E6F4;
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  left: 0;
   z-index: 0;
+  width: 20%;
   pointer-events: none;
-  overflow: hidden;
+  background: var(--bgColor);
 }
 
-.karaoke-page > :not(.karaoke-confetti) {
-  position: relative;
-  z-index: 1;
-}
-
-.confetti-squiggle,
-.confetti-tri,
-.confetti-plus {
-  position: absolute;
-  display: block;
-}
-
-.confetti-squiggle {
-  top: 1.15rem;
-  right: 1.4rem;
-  width: 5.6rem;
-  height: 1.7rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 34'%3E%3Cpath d='M4 22 C16 4, 28 30, 42 14 S68 4, 82 20 S100 30, 108 12' fill='none' stroke='%23FF4D94' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-.confetti-tri {
-  width: 1.25rem;
-  height: 1.15rem;
-  background: center / contain no-repeat;
-}
-
-.confetti-tri-a {
-  top: 38%;
-  left: 0.35rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 2 L22 20 L2 20 Z' fill='none' stroke='%2300F0FF' stroke-width='3'/%3E%3C/svg%3E");
-  transform: rotate(-18deg);
-}
-
-.confetti-tri-b {
-  top: 62%;
-  right: 0.45rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 2 L22 20 L2 20 Z' fill='none' stroke='%23B6FF00' stroke-width='3'/%3E%3C/svg%3E");
-  transform: rotate(22deg);
-}
-
-.confetti-plus {
-  width: 1.15rem;
-  height: 1.15rem;
-}
-
-.confetti-plus::before,
-.confetti-plus::after {
+.karaoke-page .r-spikes::after {
   content: "";
   position: absolute;
-  background: #FF9000;
-  border: 2px solid #0D0D0D;
-}
-
-.confetti-plus::before {
-  top: 0.38rem;
-  left: 0;
-  width: 1.15rem;
-  height: 0.38rem;
-}
-
-.confetti-plus::after {
   top: 0;
-  left: 0.38rem;
-  width: 0.38rem;
-  height: 1.15rem;
+  left: calc(var(--spikeWidth) * -1);
+  width: var(--spikeWidth);
+  height: 100%;
+  background:
+    linear-gradient(
+      45deg,
+      var(--bgColor) 25%,
+      transparent 25%,
+      transparent 75%,
+      var(--bgColor) 75%,
+      var(--bgColor)
+    ) var(--spikeWidth) var(--spikeWidth) / var(--spikeFrac) var(--spikeFrac),
+    linear-gradient(
+      -45deg,
+      var(--bgColor) 25%,
+      transparent 25%,
+      transparent 75%,
+      var(--bgColor) 75%,
+      var(--bgColor)
+    ) var(--spikeWidth) var(--spikeWidth) / var(--spikeFrac) var(--spikeFrac);
 }
 
-.confetti-plus-a {
-  top: 28%;
-  right: 0.55rem;
-  transform: rotate(16deg);
-}
-
-.confetti-plus-b {
-  bottom: 7.5rem;
-  left: 0.45rem;
-  transform: rotate(-24deg);
-}
-
-.confetti-plus-b::before,
-.confetti-plus-b::after {
-  background: #FFE500;
+.karaoke-page > *:not(.deal-fly):not(.r-spikes) {
+  position: relative;
+  z-index: 1;
 }
 
 .karaoke-header {
@@ -425,7 +375,7 @@ body.karaoke-open {
   border: 4px solid #0D0D0D;
   border-radius: 6px;
   background: #B6FF00;
-  box-shadow: 6px 6px 0 #0D0D0D;
+  box-shadow: 6px 6px 0 #FF4D94;
   padding: 0.55rem 0.7rem;
   color: #0D0D0D;
   transform: rotate(-1deg);
@@ -534,7 +484,7 @@ body.karaoke-open {
 .word-card-face.is-word-b,
 .deal-fly[data-fly-id="word-b"] .word-card-face {
   background: #FFE500;
-  box-shadow: 6px 6px 0 #0D0D0D;
+  box-shadow: 6px 6px 0 #B6FF00;
   transform: rotate(1deg);
 }
 
@@ -592,7 +542,7 @@ body.karaoke-open {
   justify-content: center;
   gap: 0.35rem;
   padding: 0.35rem 0.5rem;
-  background: #FFF9DB;
+  background: transparent;
   text-align: center;
 }
 
@@ -622,7 +572,7 @@ body.karaoke-open {
   justify-content: center;
   gap: 0.55rem;
   padding: 0.4rem;
-  background: #FFF9DB;
+  background: transparent;
 }
 
 .deal-piece {
@@ -741,7 +691,7 @@ body.karaoke-open {
   border-radius: 8px;
   background: #FFF9DB;
   padding: 0.9rem 1rem;
-  box-shadow: 6px 6px 0 #0D0D0D;
+  box-shadow: none;
 }
 
 .karaoke-generate-group,
@@ -899,7 +849,7 @@ body.karaoke-open {
   border-radius: 8px;
   background: #fff;
   padding: 0.9rem 1rem 1.1rem;
-  box-shadow: 6px 6px 0 #0D0D0D;
+  box-shadow: none;
   color: #0D0D0D;
 }
 
@@ -1139,23 +1089,6 @@ body.karaoke-open {
 
   .prompt-card-value {
     font-size: 1.38rem;
-  }
-
-  .confetti-squiggle {
-    top: 0.85rem;
-    right: 0.55rem;
-    width: 3.6rem;
-    height: 1.15rem;
-  }
-
-  .confetti-tri-a,
-  .confetti-plus-b {
-    left: 0.15rem;
-  }
-
-  .confetti-tri-b,
-  .confetti-plus-a {
-    right: 0.15rem;
   }
 }
 
