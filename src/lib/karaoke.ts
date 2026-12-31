@@ -207,9 +207,8 @@ function keyForProgression(progression: Progression, majorKey: string): string {
 }
 
 function pickTheme(card: TarotCard): string {
-  const shortMeanings = [...card.meanings.light, ...card.fortune_telling].filter((line) => line.length <= 42)
-  const pool = [...card.keywords, ...shortMeanings]
-  return pick(pool.length > 0 ? pool : card.keywords)
+  const keyword = pick(card.keywords)
+  return keyword.toLowerCase()
 }
 
 function pickTwoNouns(): [string, string] {
