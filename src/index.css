@@ -167,10 +167,28 @@
   line-height: 1.15;
 }
 
-.karaoke-generate {
-  height: 3.25rem;
-  padding: 0 1.25rem;
-  font-size: 1.15rem;
+.karaoke-generate-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.karaoke-music .karaoke-generate {
+  height: 3.6rem;
+  min-width: 12.5rem;
+  padding: 0 1.5rem;
+  border-color: #ff4fa3;
+  background: #ff4fa3;
+  color: #1a1020;
+  font-size: 1.3rem;
+  font-weight: 750;
+}
+
+.karaoke-music .karaoke-generate:hover,
+.karaoke-music .karaoke-generate:focus-visible {
+  border-color: #ff78b8;
+  background: #ff78b8;
+  color: #1a1020;
 }
 
 .karaoke-prompt {
@@ -439,6 +457,7 @@
   padding: 0.9rem 1rem;
 }
 
+.karaoke-generate-group,
 .karaoke-chord-group,
 .karaoke-key-group,
 .karaoke-tempo-group,
@@ -679,8 +698,9 @@
     text-align: center;
   }
 
-  .tarot-definition .karaoke-kicker {
-    text-align: center;
+  .karaoke-generate-group,
+  .karaoke-music .karaoke-generate {
+    width: 100%;
   }
 
   .tarot-keywords {
@@ -712,10 +732,16 @@
     font-size: 2.1rem;
   }
 
-  .karaoke-generate {
-    height: 3.4rem;
-    min-width: 11rem;
-    font-size: 1.3rem;
+  .karaoke-music .karaoke-generate {
+    height: 3.8rem;
+    min-width: 13.5rem;
+    padding: 0 1.7rem;
+    font-size: 1.45rem;
+  }
+
+  .karaoke-music .karaoke-generate svg {
+    width: 1.35rem;
+    height: 1.35rem;
   }
 
   .karaoke-prompt {
@@ -795,9 +821,9 @@
 
   .karaoke-music {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) auto minmax(16rem, 1fr);
+    grid-template-columns: auto minmax(0, 1.35fr) auto minmax(15rem, 1fr);
     align-items: center;
-    gap: 0.8rem 1.1rem;
+    gap: 0.8rem 1rem;
   }
 
   .karaoke-chords {

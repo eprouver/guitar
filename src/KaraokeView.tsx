@@ -303,10 +303,6 @@ export function KaraokeView() {
           <p className="karaoke-kicker">Guitar songbook</p>
           <h1>Kamakazee Karaoke</h1>
         </div>
-        <Button className="karaoke-generate" onClick={generate}>
-          <Shuffle />
-          Generate
-        </Button>
       </header>
 
       <p className="karaoke-prompt">
@@ -344,7 +340,6 @@ export function KaraokeView() {
         </div>
         <div className="karaoke-tarot-slot">
           <div className="tarot-definition">
-            <p className="karaoke-kicker">{prompt.meaningSide === "shadow" ? "Shadow" : "Light"}</p>
             <p className="tarot-definition-text">{prompt.meaning}</p>
           </div>
           <div className="tarot-pair">
@@ -371,7 +366,13 @@ export function KaraokeView() {
         </div>
       </section>
 
-      <section className="karaoke-music" aria-label="Chords, transpose, tempo, and drums">
+      <section className="karaoke-music" aria-label="Generate, chords, transpose, tempo, and drums">
+        <div className="karaoke-generate-group">
+          <Button className="karaoke-generate" onClick={generate}>
+            <Shuffle />
+            Generate
+          </Button>
+        </div>
         <div className="karaoke-chord-group">
           <p className="karaoke-chords">{chart.chords.join("   ")}</p>
           <div className="karaoke-chord-actions">
