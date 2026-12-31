@@ -318,6 +318,13 @@ export function KaraokeView() {
         fly ? "is-flying" : "",
       ].filter(Boolean).join(" ")}
     >
+      <div className="karaoke-confetti" aria-hidden="true">
+        <span className="confetti-squiggle" />
+        <span className="confetti-tri confetti-tri-a" />
+        <span className="confetti-tri confetti-tri-b" />
+        <span className="confetti-plus confetti-plus-a" />
+        <span className="confetti-plus confetti-plus-b" />
+      </div>
       <header className="karaoke-header">
         <Button
           variant="ghost"
@@ -517,6 +524,7 @@ export function KaraokeView() {
         >
           {fly.id === "tarot" ? (
             <div className="tarot-badge-wrap">
+              <span className="tarot-stripe-peek" aria-hidden="true" />
               <span className="tarot-theme-badge">TAROT THEME</span>
               <img className={fly.reversed ? "is-reversed" : undefined} src={fly.src} alt={fly.value} />
             </div>
