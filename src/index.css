@@ -282,7 +282,19 @@
 
 .karaoke-tarot-slot {
   display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 0.7rem;
+}
+
+.tarot-keywords {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.55rem;
 }
 
 .deal-piece {
@@ -313,24 +325,53 @@
   transition: none;
 }
 
-.karaoke-page.is-settling:not(.uses-vt) .deal-piece.is-settling {
-  z-index: 8;
-  transform: translate(0, 0) rotate(0deg) scale(1);
+.deal-piece.is-flying {
+  visibility: hidden;
+  transform: none;
   opacity: 1;
+}
+
+.deal-fly {
+  position: fixed;
+  z-index: 40;
+  transform-origin: center center;
+  pointer-events: none;
+  transition: none;
+}
+
+.deal-fly.is-playing {
   transition: transform 420ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.deal-fly .word-card-face {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.deal-fly img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.9rem;
+  box-shadow: 0 22px 28px rgba(0, 0, 0, 0.4);
+}
+
+.karaoke-page.is-dealing .tarot-keywords {
+  visibility: hidden;
+}
+
+.tarot-deal {
+  flex: 0 0 auto;
 }
 
 .deal-piece.is-held .word-card-face,
 .deal-piece.is-entering .word-card-face,
-.deal-piece.is-settling .word-card-face,
+.deal-fly .word-card-face,
 .deal-piece.is-held .holo-card,
-.deal-piece.is-entering .holo-card,
-.deal-piece.is-settling .holo-card {
+.deal-piece.is-entering .holo-card {
   box-shadow: 0 22px 28px rgba(0, 0, 0, 0.4);
-}
-
-.karaoke-page.uses-vt .deal-piece {
-  transition: none;
 }
 
 @keyframes deal-enter {
@@ -343,82 +384,6 @@
     opacity: 1;
   }
 }
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-}
-
-::view-transition-group(deal-genre),
-::view-transition-group(deal-character),
-::view-transition-group(deal-setting),
-::view-transition-group(deal-theme),
-::view-transition-group(deal-word-a),
-::view-transition-group(deal-word-b),
-::view-transition-group(deal-key),
-::view-transition-group(deal-tarot-name),
-::view-transition-group(deal-tarot) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
-}
-
-::view-transition-old(deal-genre),
-::view-transition-new(deal-genre),
-::view-transition-old(deal-character),
-::view-transition-new(deal-character),
-::view-transition-old(deal-setting),
-::view-transition-new(deal-setting),
-::view-transition-old(deal-theme),
-::view-transition-new(deal-theme),
-::view-transition-old(deal-word-a),
-::view-transition-new(deal-word-a),
-::view-transition-old(deal-word-b),
-::view-transition-new(deal-word-b),
-::view-transition-old(deal-key),
-::view-transition-new(deal-key),
-::view-transition-old(deal-tarot-name),
-::view-transition-new(deal-tarot-name),
-::view-transition-old(deal-tarot),
-::view-transition-new(deal-tarot) {
-  animation: none;
-  mix-blend-mode: normal;
-  height: 100%;
-  overflow: visible;
-}
-
-::view-transition-old(deal-genre),
-::view-transition-old(deal-character),
-::view-transition-old(deal-setting),
-::view-transition-old(deal-theme),
-::view-transition-old(deal-word-a),
-::view-transition-old(deal-word-b),
-::view-transition-old(deal-key),
-::view-transition-old(deal-tarot-name),
-::view-transition-old(deal-tarot) {
-  opacity: 0;
-}
-
-::view-transition-new(deal-genre),
-::view-transition-new(deal-character),
-::view-transition-new(deal-setting),
-::view-transition-new(deal-theme),
-::view-transition-new(deal-word-a),
-::view-transition-new(deal-word-b),
-::view-transition-new(deal-key),
-::view-transition-new(deal-tarot-name),
-::view-transition-new(deal-tarot) {
-  opacity: 1;
-}
-
-::view-transition-group(deal-genre) { animation-delay: var(--deal-delay-genre, 0ms); }
-::view-transition-group(deal-character) { animation-delay: var(--deal-delay-character, 0ms); }
-::view-transition-group(deal-setting) { animation-delay: var(--deal-delay-setting, 0ms); }
-::view-transition-group(deal-theme) { animation-delay: var(--deal-delay-theme, 0ms); }
-::view-transition-group(deal-word-a) { animation-delay: var(--deal-delay-word-a, 0ms); }
-::view-transition-group(deal-word-b) { animation-delay: var(--deal-delay-word-b, 0ms); }
-::view-transition-group(deal-key) { animation-delay: var(--deal-delay-key, 0ms); }
-::view-transition-group(deal-tarot-name) { animation-delay: var(--deal-delay-tarot-name, 0ms); }
-::view-transition-group(deal-tarot) { animation-delay: var(--deal-delay-tarot, 0ms); }
 
 .karaoke-music {
   display: flex;
@@ -561,26 +526,16 @@
   mix-blend-mode: screen;
 }
 
-.holo-keywords {
-  position: absolute;
-  right: 0.45rem;
-  bottom: 0.45rem;
-  left: 0.45rem;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-}
-
 .holo-keyword {
   border: 1px solid rgba(243, 239, 230, 0.45);
   border-radius: 999px;
-  background: rgba(16, 24, 42, 0.82);
-  padding: 0.18rem 0.5rem;
+  background: rgba(16, 24, 42, 0.92);
+  padding: 0.45rem 0.7rem;
   color: #f3efe6;
-  font-size: 0.78rem;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
+  text-align: center;
   cursor: pointer;
 }
 
@@ -625,10 +580,36 @@
 @media (prefers-reduced-motion: reduce) {
   .deal-piece,
   .deal-piece.is-entering.has-pose,
+  .deal-fly,
+  .deal-fly.is-playing,
   .word-card-face,
   .holo-card {
     animation: none;
     transition: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .karaoke-tarot-slot {
+    flex-wrap: wrap;
+  }
+
+  .holo-scene,
+  .tarot-deal {
+    order: -1;
+    width: 100%;
+  }
+
+  .tarot-keywords {
+    flex: 1 1 8.5rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .holo-keyword {
+    font-size: 1.12rem;
+    padding: 0.5rem 0.8rem;
   }
 }
 
@@ -695,11 +676,23 @@
     grid-row: 1;
     align-items: center;
     justify-content: center;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  .tarot-keywords {
+    max-width: 11.5rem;
+  }
+
+  .holo-keyword {
+    padding: 0.55rem 0.8rem;
+    font-size: 1.28rem;
   }
 
   .holo-card {
     width: auto;
     height: 22.5rem;
+    flex: 0 0 auto;
   }
 
   .holo-card img {
