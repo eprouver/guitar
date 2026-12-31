@@ -216,7 +216,7 @@
 .karaoke-words {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(4, minmax(4.4rem, auto));
+  grid-template-rows: repeat(3, minmax(4.4rem, auto));
   grid-auto-flow: column;
   gap: 0.55rem;
 }
@@ -282,9 +282,38 @@
 
 .karaoke-tarot-slot {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.tarot-definition {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.tarot-definition-text {
+  margin: 0;
+  color: #f3efe6;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.28;
+  text-align: center;
+}
+
+.tarot-pair {
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
+  min-width: 0;
 }
 
 .tarot-keywords {
@@ -353,17 +382,32 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 0.9rem;
   box-shadow: 0 22px 28px rgba(0, 0, 0, 0.4);
 }
 
-.karaoke-page.is-dealing .tarot-keywords {
+.deal-fly[data-fly-id="tarot"] {
+  overflow: hidden;
+  border-radius: 0.9rem;
+}
+
+.deal-fly img.is-reversed,
+.holo-card.is-reversed img {
+  transform: rotate(180deg);
+}
+
+.karaoke-page.is-dealing .tarot-keywords,
+.karaoke-page.is-dealing .tarot-definition {
   visibility: hidden;
 }
 
-.tarot-deal {
+.tarot-deal,
+.holo-scene {
   flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
+  align-self: center;
 }
 
 .deal-piece.is-held .word-card-face,
@@ -388,20 +432,46 @@
 .karaoke-music {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card);
   padding: 0.9rem 1rem;
 }
 
+.karaoke-chord-group,
+.karaoke-key-group,
+.karaoke-tempo-group,
+.karaoke-chord-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.karaoke-chord-group {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.karaoke-chord-actions,
+.karaoke-tempo-group {
+  justify-content: center;
+}
+
 .karaoke-chords {
   margin: 0;
-  color: var(--primary);
+  color: #ffe08a;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 1.45rem;
-  line-height: 1.3;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
   word-spacing: 0.35em;
+}
+
+.karaoke-key-button {
+  gap: 0.55rem;
 }
 
 .karaoke-controls {
@@ -452,7 +522,8 @@
   font-weight: 700;
 }
 
-.karaoke-drums {
+.karaoke-drums,
+.karaoke-music-action {
   height: 2.5rem;
   padding: 0 0.9rem;
 }
@@ -590,18 +661,29 @@
 }
 
 @media (max-width: 1099px) {
-  .karaoke-tarot-slot {
-    flex-wrap: wrap;
+  .karaoke-tarot-slot,
+  .tarot-pair {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .holo-scene,
   .tarot-deal {
-    order: -1;
-    width: 100%;
+    width: max-content;
+    max-width: 100%;
+    align-self: center;
+  }
+
+  .tarot-definition-text {
+    font-size: 1.28rem;
+    text-align: center;
+  }
+
+  .tarot-definition .karaoke-kicker {
+    text-align: center;
   }
 
   .tarot-keywords {
-    flex: 1 1 8.5rem;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
@@ -674,14 +756,25 @@
   .karaoke-tarot-slot {
     grid-column: 3;
     grid-row: 1;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
-    gap: 0.9rem;
+    gap: 0.7rem;
     min-width: 0;
   }
 
+  .tarot-definition-text {
+    font-size: 1.55rem;
+    line-height: 1.28;
+  }
+
+  .tarot-pair {
+    flex: 1;
+    min-height: 0;
+    gap: 0.9rem;
+  }
+
   .tarot-keywords {
-    max-width: 11.5rem;
+    max-width: 12.5rem;
   }
 
   .holo-keyword {
@@ -691,7 +784,7 @@
 
   .holo-card {
     width: auto;
-    height: 22.5rem;
+    height: 18.5rem;
     flex: 0 0 auto;
   }
 
@@ -700,8 +793,19 @@
     height: 100%;
   }
 
+  .karaoke-music {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) auto minmax(16rem, 1fr);
+    align-items: center;
+    gap: 0.8rem 1.1rem;
+  }
+
   .karaoke-chords {
-    font-size: 1.7rem;
+    font-size: 2.35rem;
+  }
+
+  .karaoke-tempo-slider {
+    min-width: 10rem;
   }
 
   .karaoke-tempo,
@@ -711,7 +815,8 @@
     font-size: 1.05rem;
   }
 
-  .karaoke-drums {
+  .karaoke-drums,
+  .karaoke-music-action {
     height: 2.7rem;
     font-size: 1.05rem;
   }

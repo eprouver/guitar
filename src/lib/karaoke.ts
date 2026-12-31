@@ -34,6 +34,8 @@ export type Genre = {
   progressionIds: string[]
 }
 
+export type MeaningSide = "light" | "shadow"
+
 export type KaraokePrompt = {
   genre: Genre
   progression: Progression
@@ -44,6 +46,8 @@ export type KaraokePrompt = {
   theme: string
   nouns: [string, string]
   tarot: TarotCard
+  meaningSide: MeaningSide
+  meaning: string
   sentence: string
 }
 
@@ -135,6 +139,7 @@ export function generateKaraokePrompt(): KaraokePrompt {
     theme: pickTheme(tarot),
     nouns: pickTwoNouns(),
     tarot,
+    ...pickMeaning(tarot),
     sentence: "",
   })
 }
@@ -162,7 +167,7 @@ export function rerollProgression(prompt: KaraokePrompt): KaraokePrompt {
   return withSentence({
     ...prompt,
     progression,
-    key: keyForProgression(progression, pick([...KEYS])),
+    key: keyForProgression(progression, majorKeyOf(prompt.key)),
   })
 }
 
@@ -172,6 +177,7 @@ export function rerollTarot(prompt: KaraokePrompt): KaraokePrompt {
     ...prompt,
     tarot,
     theme: pickTheme(tarot),
+    ...pickMeaning(tarot),
   })
 }
 
@@ -282,9 +288,24 @@ function keyForProgression(progression: Progression, majorKey: string): string {
   return majorKey
 }
 
+function majorKeyOf(key: string): string {
+  if (key.endsWith("m")) {
+    return transposeKey(key.slice(0, -1), 3)
+  }
+  return key
+}
+
 function pickTheme(card: TarotCard): string {
   const keyword = pick(card.keywords)
   return keyword.toLowerCase()
+}
+
+function pickMeaning(card: TarotCard): { meaningSide: MeaningSide, meaning: string } {
+  const meaningSide: MeaningSide = Math.random() < 0.5 ? "light" : "shadow"
+  return {
+    meaningSide,
+    meaning: pick(card.meanings[meaningSide]),
+  }
 }
 
 function pickTwoNouns(): [string, string] {

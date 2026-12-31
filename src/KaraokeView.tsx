@@ -14,6 +14,7 @@ import {
   rerollGenre,
   rerollKey,
   rerollNoun,
+  rerollProgression,
   rerollSetting,
   rerollTarot,
   rerollTheme,
@@ -36,8 +37,6 @@ const WORD_IDS = [
   "theme",
   "word-a",
   "word-b",
-  "key",
-  "tarot-name",
 ] as const
 
 const DEAL_IDS = [...WORD_IDS, "tarot"] as const
@@ -77,6 +76,7 @@ type FlyState = {
   label: string
   value: string
   src: string
+  reversed: boolean
 }
 
 export function KaraokeView() {
@@ -187,7 +187,7 @@ export function KaraokeView() {
       return
     }
     const id = current.ids[current.index]
-    const nextFly = measureFly(stageRef.current, id, poseRef.current, prompt, chart.key)
+    const nextFly = measureFly(stageRef.current, id, poseRef.current, prompt)
     if (!nextFly) {
       setDeal({ ...current, phase: "settling" })
       return
@@ -223,7 +223,7 @@ export function KaraokeView() {
   }
 
   function redeal(id: DealId) {
-    const item = wordCards(prompt, chart.key).find((cardItem) => cardItem.id === id)
+    const item = wordCards(prompt).find((cardItem) => cardItem.id === id)
     if (id === "tarot") {
       applyPrompt(rerollTarot(prompt), false, ["tarot"])
       return
@@ -236,6 +236,16 @@ export function KaraokeView() {
 
   function generate() {
     applyPrompt(generateKaraokePrompt(), true, [...DEAL_IDS])
+    setTranspose(0)
+  }
+
+  function changeProgression() {
+    setPrompt(rerollProgression(prompt))
+    setTranspose(0)
+  }
+
+  function changeKey() {
+    setPrompt(rerollKey(prompt))
     setTranspose(0)
   }
 
@@ -267,7 +277,7 @@ export function KaraokeView() {
 
   const card = prompt.tarot
   const dealing = deal !== null
-  const words = wordCards(prompt, chart.key)
+  const words = wordCards(prompt)
   const activeId = deal?.ids[deal.index]
 
   return (
@@ -333,62 +343,75 @@ export function KaraokeView() {
           ))}
         </div>
         <div className="karaoke-tarot-slot">
-          <KeywordColumn
-            keywords={card.keywords.filter((_, index) => index % 2 === 0)}
-            theme={prompt.theme}
-            dealing={dealing}
-            onPick={(keyword) => applyPrompt(setTheme(prompt, keyword), false, ["theme"])}
-          />
-          <div
-            className={["tarot-deal", "deal-piece", dealClass("tarot", deal), activeId === "tarot" && pose ? "has-pose" : ""].filter(Boolean).join(" ")}
-            data-card-id="tarot"
-            style={dealStyle(activeId === "tarot" ? pose : null)}
-          >
-            <HoloCard
-              src={tarotImageSrc(card)}
-              alt={formatTarotName(card)}
-              disabled={dealing}
-              onClick={() => applyPrompt(rerollTarot(prompt), false, ["tarot"])}
+          <div className="tarot-definition">
+            <p className="karaoke-kicker">{prompt.meaningSide === "shadow" ? "Shadow" : "Light"}</p>
+            <p className="tarot-definition-text">{prompt.meaning}</p>
+          </div>
+          <div className="tarot-pair">
+            <div
+              className={["tarot-deal", "deal-piece", dealClass("tarot", deal), activeId === "tarot" && pose ? "has-pose" : ""].filter(Boolean).join(" ")}
+              data-card-id="tarot"
+              style={dealStyle(activeId === "tarot" ? pose : null)}
+            >
+              <HoloCard
+                src={tarotImageSrc(card)}
+                alt={formatTarotName(card)}
+                disabled={dealing}
+                reversed={prompt.meaningSide === "shadow"}
+                onClick={() => applyPrompt(rerollTarot(prompt), false, ["tarot"])}
+              />
+            </div>
+            <KeywordColumn
+              keywords={card.keywords}
+              theme={prompt.theme}
+              dealing={dealing}
+              onPick={(keyword) => applyPrompt(setTheme(prompt, keyword), false, ["theme"])}
             />
           </div>
-          <KeywordColumn
-            keywords={card.keywords.filter((_, index) => index % 2 === 1)}
-            theme={prompt.theme}
-            dealing={dealing}
-            onPick={(keyword) => applyPrompt(setTheme(prompt, keyword), false, ["theme"])}
-          />
         </div>
       </section>
 
       <section className="karaoke-music" aria-label="Chords, transpose, tempo, and drums">
-        <p className="karaoke-chords">{chart.chords.join("   ")}</p>
-        <div className="karaoke-controls">
-          <div className="karaoke-transpose">
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="karaoke-step"
-              onClick={() => setTranspose((value) => value - 1)}
-              disabled={transpose <= -11}
-              aria-label="Transpose down"
-            >
-              <Minus />
-            </Button>
-            <span>
-              {transpose === 0 ? "Original" : `${transpose > 0 ? "+" : ""}${transpose}`}
-            </span>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="karaoke-step"
-              onClick={() => setTranspose((value) => value + 1)}
-              disabled={transpose >= 11}
-              aria-label="Transpose up"
-            >
-              <Plus />
+        <div className="karaoke-chord-group">
+          <p className="karaoke-chords">{chart.chords.join("   ")}</p>
+          <div className="karaoke-chord-actions">
+            <div className="karaoke-transpose">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="karaoke-step"
+                onClick={() => setTranspose((value) => value - 1)}
+                disabled={transpose <= -11}
+                aria-label="Transpose down"
+              >
+                <Minus />
+              </Button>
+              <span>
+                {transpose === 0 ? "Original" : `${transpose > 0 ? "+" : ""}${transpose}`}
+              </span>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="karaoke-step"
+                onClick={() => setTranspose((value) => value + 1)}
+                disabled={transpose >= 11}
+                aria-label="Transpose up"
+              >
+                <Plus />
+              </Button>
+            </div>
+            <Button variant="outline" className="karaoke-music-action" disabled={dealing} onClick={changeProgression}>
+              New progression
             </Button>
           </div>
-          <Badge>{chart.key}</Badge>
+        </div>
+        <div className="karaoke-key-group">
+          <Button variant="outline" className="karaoke-music-action karaoke-key-button" disabled={dealing} onClick={changeKey}>
+            Change key
+            <Badge>{chart.key}</Badge>
+          </Button>
+        </div>
+        <div className="karaoke-tempo-group">
           <label className="karaoke-tempo-slider">
             <span>Tempo</span>
             <input
@@ -457,7 +480,7 @@ export function KaraokeView() {
           }}
         >
           {fly.id === "tarot" ? (
-            <img src={fly.src} alt={fly.value} />
+            <img className={fly.reversed ? "is-reversed" : undefined} src={fly.src} alt={fly.value} />
           ) : (
             <span className="word-card-face">
               <span className="prompt-card-label">{fly.label}</span>
@@ -577,7 +600,7 @@ function WordCard({
   )
 }
 
-function wordCards(prompt: KaraokePrompt, displayKey: string) {
+function wordCards(prompt: KaraokePrompt) {
   return [
     { id: "genre" as const, label: "genre", value: prompt.genre.name, reroll: rerollGenre },
     { id: "character" as const, label: "main character", value: prompt.character, reroll: rerollCharacter },
@@ -585,8 +608,6 @@ function wordCards(prompt: KaraokePrompt, displayKey: string) {
     { id: "theme" as const, label: "experiencing", value: prompt.theme, reroll: rerollTheme },
     { id: "word-a" as const, label: "must use word", value: prompt.nouns[0], reroll: (current: KaraokePrompt) => rerollNoun(current, 0) },
     { id: "word-b" as const, label: "must use word", value: prompt.nouns[1], reroll: (current: KaraokePrompt) => rerollNoun(current, 1) },
-    { id: "key" as const, label: "key", value: displayKey, reroll: rerollKey },
-    { id: "tarot-name" as const, label: "tarot", value: formatTarotName(prompt.tarot), reroll: rerollTarot },
   ]
 }
 
@@ -623,7 +644,7 @@ function measureDealPose(stage: HTMLElement | null, id: DealId, direction: Direc
   if (!stage) {
     return null
   }
-  const node = stage.querySelector(`[data-card-id="${id}"]`)
+  const node = dealNode(stage, id)
   if (!node) {
     return null
   }
@@ -631,11 +652,11 @@ function measureDealPose(stage: HTMLElement | null, id: DealId, direction: Direc
   const rect = node.getBoundingClientRect()
   const slotX = rect.left + rect.width / 2
   const slotY = rect.top + rect.height / 2
-  const slotWidth = (node as HTMLElement).offsetWidth || rect.width
+  const slotWidth = node.offsetWidth || rect.width
   const heldX = table.left + table.width / 2
   const heldY = Math.max(table.top + 120, Math.min(window.innerHeight * 0.38, table.top + table.height / 2))
-  const target = id === "tarot" ? 320 : 560
-  const scale = Math.max(1.7, Math.min(2.8, target / Math.max(slotWidth, 1)))
+  const target = id === "tarot" ? slotWidth : 560
+  const scale = id === "tarot" ? 1 : Math.max(1.7, Math.min(2.8, target / Math.max(slotWidth, 1)))
   const rotate = direction === "left" || direction === "top" ? -6 : 6
   const dx = heldX - slotX
   const dy = heldY - slotY
@@ -664,12 +685,11 @@ function measureFly(
   id: DealId,
   pose: DealPose | null,
   prompt: KaraokePrompt,
-  displayKey: string,
 ): FlyState | null {
   if (!stage || !pose) {
     return null
   }
-  const node = stage.querySelector(`[data-card-id="${id}"]`) as HTMLElement | null
+  const node = dealNode(stage, id)
   if (!node) {
     return null
   }
@@ -679,7 +699,7 @@ function measureFly(
   const heldCenterY = held.top + held.height / 2
   const slotCenterX = slot.left + slot.width / 2
   const slotCenterY = slot.top + slot.height / 2
-  const word = wordCards(prompt, displayKey).find((item) => item.id === id)
+  const word = wordCards(prompt).find((item) => item.id === id)
   return {
     id,
     slot,
@@ -688,14 +708,29 @@ function measureFly(
     label: word?.label ?? "tarot",
     value: id === "tarot" ? formatTarotName(prompt.tarot) : (word?.value ?? ""),
     src: id === "tarot" ? tarotImageSrc(prompt.tarot) : "",
+    reversed: id === "tarot" && prompt.meaningSide === "shadow",
   }
 }
 
+function dealNode(stage: HTMLElement, id: DealId): HTMLElement | null {
+  const node = stage.querySelector(`[data-card-id="${id}"]`)
+  if (!(node instanceof HTMLElement)) {
+    return null
+  }
+  if (id !== "tarot") {
+    return node
+  }
+  const card = node.querySelector(".holo-card")
+  return card instanceof HTMLElement ? card : node
+}
+
 function slotRect(node: HTMLElement): Rect {
-  const previous = node.style.transform
-  node.style.transform = "none"
+  const host = node.closest("[data-card-id]")
+  const target = host instanceof HTMLElement ? host : node
+  const previous = target.style.transform
+  target.style.transform = "none"
   const rect = node.getBoundingClientRect()
-  node.style.transform = previous
+  target.style.transform = previous
   return {
     left: rect.left,
     top: rect.top,

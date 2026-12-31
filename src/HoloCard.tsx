@@ -6,9 +6,10 @@ type HoloCardProps = {
   children?: ReactNode
   onClick?: () => void
   disabled?: boolean
+  reversed?: boolean
 }
 
-export function HoloCard({ src, alt, children, onClick, disabled }: HoloCardProps) {
+export function HoloCard({ src, alt, children, onClick, disabled, reversed }: HoloCardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
   const interactingRef = useRef(false)
   const idleStartRef = useRef(0)
@@ -98,7 +99,7 @@ export function HoloCard({ src, alt, children, onClick, disabled }: HoloCardProp
     <div className="holo-scene">
       <div
         ref={cardRef}
-        className="holo-card"
+        className={reversed ? "holo-card is-reversed" : "holo-card"}
         role={onClick ? "button" : undefined}
         tabIndex={onClick && !disabled ? 0 : undefined}
         aria-disabled={disabled || undefined}
