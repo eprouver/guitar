@@ -9,6 +9,7 @@ import {
   transposeKey,
 } from "@/lib/chords"
 import type { ParsedSong, SongLine } from "@/lib/parseSong"
+import { KaraokeView } from "@/KaraokeView"
 import { getSong, songs } from "@/lib/songs"
 
 const FONT_SIZES = [16, 18, 20, 22, 26, 30]
@@ -17,6 +18,10 @@ export default function App() {
   const route = useHashRoute()
   const songId = route.startsWith("/song/") ? decodeURIComponent(route.slice("/song/".length)) : ""
   const song = songId ? getSong(songId) : undefined
+
+  if (route === "/karaoke") {
+    return <KaraokeView />
+  }
 
   if (songs.length === 0) {
     return <EmptyLibrary />
@@ -64,6 +69,17 @@ function SongIndex() {
           {filtered.length === songs.length ? `${songs.length} songs` : `${filtered.length} of ${songs.length}`}
         </Badge>
       </header>
+
+      <a
+        href="#/karaoke"
+        className="mb-4 block rounded-xl border border-primary/40 bg-card p-4 transition-colors hover:border-primary hover:bg-accent"
+      >
+        <p className="text-xs font-medium tracking-[0.22em] text-primary uppercase">Play a new song</p>
+        <h2 className="mt-1 font-heading text-xl">Kamakazee Karaoke</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Generate a random prompt, chord progression, tarot theme, and drum groove.
+        </p>
+      </a>
 
       <label className="relative mb-4 block">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />

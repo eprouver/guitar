@@ -1,0 +1,107 @@
+import { useEffect, useRef } from "react"
+
+type HoloCardProps = {
+  src: string
+  alt: string
+}
+
+export function HoloCard({ src, alt }: HoloCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null)
+  const interactingRef = useRef(false)
+  const idleStartRef = useRef(0)
+
+  useEffect(() => {
+    const card = cardRef.current
+    if (!card) {
+      return
+    }
+
+    let frame = 0
+    idleStartRef.current = performance.now()
+
+    const setPose = (x: number, y: number) => {
+      const rotateY = (x - 0.5) * 28
+      const rotateX = (0.5 - y) * 22
+      card.style.setProperty("--mx", `${(x * 100).toFixed(2)}%`)
+      card.style.setProperty("--my", `${(y * 100).toFixed(2)}%`)
+      card.style.setProperty("--rx", `${rotateX.toFixed(2)}deg`)
+      card.style.setProperty("--ry", `${rotateY.toFixed(2)}deg`)
+      card.style.setProperty("--hx", `${(x * 100).toFixed(2)}%`)
+      card.style.setProperty("--hy", `${(y * 100).toFixed(2)}%`)
+    }
+
+    const pointFromEvent = (clientX: number, clientY: number) => {
+      const box = card.getBoundingClientRect()
+      const x = box.width === 0 ? 0.5 : (clientX - box.left) / box.width
+      const y = box.height === 0 ? 0.5 : (clientY - box.top) / box.height
+      setPose(clamp(x), clamp(y))
+    }
+
+    const onMouseMove = (event: MouseEvent) => {
+      interactingRef.current = true
+      pointFromEvent(event.clientX, event.clientY)
+    }
+
+    const onMouseLeave = () => {
+      interactingRef.current = false
+      idleStartRef.current = performance.now()
+    }
+
+    const onTouchMove = (event: TouchEvent) => {
+      const touch = event.touches[0]
+      if (!touch) {
+        return
+      }
+      event.preventDefault()
+      interactingRef.current = true
+      pointFromEvent(touch.clientX, touch.clientY)
+    }
+
+    const onTouchEnd = () => {
+      interactingRef.current = false
+      idleStartRef.current = performance.now()
+    }
+
+    const tick = (now: number) => {
+      if (!interactingRef.current) {
+        const t = (now - idleStartRef.current) / 1000
+        const x = 0.5 + Math.sin(t * 0.55) * 0.28
+        const y = 0.5 + Math.cos(t * 0.38) * 0.22
+        setPose(x, y)
+      }
+      frame = window.requestAnimationFrame(tick)
+    }
+
+    card.addEventListener("mousemove", onMouseMove)
+    card.addEventListener("mouseleave", onMouseLeave)
+    card.addEventListener("touchstart", onTouchMove, { passive: false })
+    card.addEventListener("touchmove", onTouchMove, { passive: false })
+    card.addEventListener("touchend", onTouchEnd)
+    card.addEventListener("touchcancel", onTouchEnd)
+    frame = window.requestAnimationFrame(tick)
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      card.removeEventListener("mousemove", onMouseMove)
+      card.removeEventListener("mouseleave", onMouseLeave)
+      card.removeEventListener("touchstart", onTouchMove)
+      card.removeEventListener("touchmove", onTouchMove)
+      card.removeEventListener("touchend", onTouchEnd)
+      card.removeEventListener("touchcancel", onTouchEnd)
+    }
+  }, [src])
+
+  return (
+    <div className="holo-scene">
+      <div ref={cardRef} className="holo-card">
+        <img src={src} alt={alt} draggable={false} />
+        <span className="holo-foil" aria-hidden="true" />
+        <span className="holo-glare" aria-hidden="true" />
+      </div>
+    </div>
+  )
+}
+
+function clamp(value: number): number {
+  return Math.min(1, Math.max(0, value))
+}

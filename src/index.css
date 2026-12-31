@@ -128,3 +128,327 @@
     @apply font-sans;
     }
 }
+
+.karaoke-page {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 1rem 2rem;
+}
+
+.karaoke-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.karaoke-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.karaoke-kicker {
+  margin: 0;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.karaoke-heading h1 {
+  margin: 0.15rem 0 0;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.karaoke-generate {
+  height: 3.25rem;
+  padding: 0 1.25rem;
+  font-size: 1.15rem;
+}
+
+.karaoke-prompt {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.karaoke-music {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0.9rem 1rem;
+}
+
+.karaoke-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.karaoke-roman {
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+}
+
+.karaoke-chords {
+  margin: 0;
+  color: var(--primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  word-spacing: 0.35em;
+}
+
+.karaoke-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.karaoke-transpose {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.karaoke-transpose span {
+  min-width: 4.5rem;
+  padding: 0 0.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.karaoke-tempo {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.karaoke-drums {
+  height: 2.5rem;
+  padding: 0 0.9rem;
+}
+
+.karaoke-tarot {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0.9rem 1rem 1.1rem;
+}
+
+.karaoke-tarot-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.holo-scene {
+  display: flex;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.holo-card {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --hx: 50%;
+  --hy: 50%;
+  position: relative;
+  width: min(68vw, 15.5rem);
+  overflow: hidden;
+  border-radius: 0.9rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  touch-action: none;
+  background: #1a140c;
+}
+
+.holo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.holo-foil,
+.holo-glare {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.holo-foil {
+  background-image:
+    linear-gradient(115deg, transparent 12%, rgba(255, 70, 170, 0.42) 30%, rgba(70, 230, 255, 0.4) 46%, rgba(255, 230, 80, 0.38) 60%, rgba(170, 90, 255, 0.4) 74%, transparent 90%),
+    repeating-linear-gradient(105deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 8px);
+  background-size: 240% 240%, 100% 100%;
+  background-position: var(--hx) var(--hy), 0 0;
+  mix-blend-mode: color-dodge;
+  opacity: 0.88;
+}
+
+.holo-glare {
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 16%, transparent 44%);
+  mix-blend-mode: screen;
+}
+
+.karaoke-tarot h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.4rem;
+}
+
+.karaoke-suit {
+  margin: 0.2rem 0 0.55rem;
+  color: var(--muted-foreground);
+}
+
+.karaoke-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+}
+
+.karaoke-tarot h3 {
+  margin: 0 0 0.35rem;
+  color: var(--primary);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.karaoke-tarot ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.karaoke-tarot li {
+  margin: 0.15rem 0;
+}
+
+.karaoke-meanings {
+  display: grid;
+  gap: 0.9rem;
+}
+
+@media (min-width: 1100px) and (min-height: 700px) {
+  .karaoke-page {
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    gap: 0.85rem;
+    padding: 1.1rem 1.6rem 1.2rem;
+  }
+
+  .karaoke-heading h1 {
+    font-size: 2.35rem;
+  }
+
+  .karaoke-generate {
+    height: 4rem;
+    min-width: 12rem;
+    font-size: 1.45rem;
+  }
+
+  .karaoke-back,
+  .karaoke-step {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .karaoke-prompt {
+    font-size: 1.85rem;
+    line-height: 1.3;
+  }
+
+  .karaoke-chords {
+    font-size: 2.15rem;
+  }
+
+  .karaoke-roman,
+  .karaoke-tempo,
+  .karaoke-transpose span {
+    font-size: 1.15rem;
+  }
+
+  .karaoke-drums {
+    height: 3rem;
+    font-size: 1.1rem;
+  }
+
+  .karaoke-tarot {
+    min-height: 0;
+    flex: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.1rem 1.4rem;
+    overflow: hidden;
+    align-items: stretch;
+  }
+
+  .holo-scene {
+    align-items: center;
+    height: 100%;
+  }
+
+  .holo-card {
+    width: auto;
+    height: calc(100% - 0.4rem);
+    max-height: calc(100% - 0.4rem);
+  }
+
+  .holo-card img {
+    width: auto;
+    height: 100%;
+  }
+
+  .karaoke-tarot-copy,
+  .karaoke-tarot-intro,
+  .karaoke-meanings {
+    min-height: 0;
+  }
+
+  .karaoke-tarot-copy {
+    overflow: hidden;
+  }
+
+  .karaoke-tarot h2 {
+    font-size: 1.85rem;
+  }
+
+  .karaoke-suit,
+  .karaoke-tarot li {
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+
+  .karaoke-meanings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}
