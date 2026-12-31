@@ -96,25 +96,28 @@ export function HoloCard({ src, alt, children, onClick, disabled, reversed }: Ho
   }, [src])
 
   return (
-    <div className={reversed ? "holo-scene is-reversed" : "holo-scene"}>
-      <div
-        ref={cardRef}
-        className={reversed ? "holo-card is-reversed" : "holo-card"}
-        role={onClick ? "button" : undefined}
-        tabIndex={onClick && !disabled ? 0 : undefined}
-        aria-disabled={disabled || undefined}
-        onClick={disabled ? undefined : onClick}
-        onKeyDown={onClick && !disabled ? (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault()
-            onClick()
-          }
-        } : undefined}
-      >
-        <img src={src} alt={alt} draggable={false} />
-        <span className="holo-foil" aria-hidden="true" />
-        <span className="holo-glare" aria-hidden="true" />
-        {children}
+    <div className="tarot-badge-wrap">
+      <span className="tarot-theme-badge">TAROT THEME</span>
+      <div className={reversed ? "holo-scene is-reversed" : "holo-scene"}>
+        <div
+          ref={cardRef}
+          className={reversed ? "holo-card is-reversed" : "holo-card"}
+          role={onClick ? "button" : undefined}
+          tabIndex={onClick && !disabled ? 0 : undefined}
+          aria-disabled={disabled || undefined}
+          onClick={disabled ? undefined : onClick}
+          onKeyDown={onClick && !disabled ? (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault()
+              onClick()
+            }
+          } : undefined}
+        >
+          <img src={src} alt={alt} draggable={false} />
+          <span className="holo-foil" aria-hidden="true" />
+          <span className="holo-glare" aria-hidden="true" />
+          {children}
+        </div>
       </div>
     </div>
   )

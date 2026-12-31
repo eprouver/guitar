@@ -132,6 +132,17 @@
     }
 }
 
+html.karaoke-open,
+body.karaoke-open {
+  background-color: #FFF9DB;
+  background-image:
+    radial-gradient(#0D0D0D 0.7px, transparent 0.8px),
+    linear-gradient(rgba(13, 13, 13, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 13, 13, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px, 36px 36px, 36px 36px;
+  color: #0D0D0D;
+}
+
 .karaoke-page {
   box-sizing: border-box;
   display: flex;
@@ -141,6 +152,9 @@
   flex-direction: column;
   gap: 0.85rem;
   padding: 1rem 1rem 2rem;
+  background: #FFF9DB;
+  color: #0D0D0D;
+  font-family: "Space Grotesk", "Arial Black", sans-serif;
 }
 
 .karaoke-header {
@@ -148,9 +162,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid #4A3E4D;
-  box-shadow: 0 1px 0 #D4A359;
+  padding: 0.35rem 0.45rem 0.55rem;
+  border-bottom: 4px solid #0D0D0D;
+  background: #FFF9DB;
 }
 
 .karaoke-heading {
@@ -160,22 +174,24 @@
 
 .karaoke-kicker {
   margin: 0;
-  color: var(--primary);
+  color: #0D0D0D;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
 .karaoke-heading h1 {
   margin: 0.15rem 0 0;
   font-size: 1.75rem;
+  font-weight: 700;
   line-height: 1.15;
 }
 
 .karaoke-heading h1::after {
   content: " ♪";
-  color: #D4A359;
+  color: #FF4D94;
   font-size: 0.72em;
 }
 
@@ -189,47 +205,75 @@
   height: 3.6rem;
   min-width: 12.5rem;
   padding: 0 1.5rem;
-  border-color: #ff4fa3;
-  background: #ff4fa3;
-  color: #1a1020;
+  border: 4px solid #0D0D0D;
+  border-radius: 6px;
+  background: #FF4D94;
+  color: #0D0D0D;
+  font-family: "Space Grotesk", "Arial Black", sans-serif;
   font-size: 1.3rem;
-  font-weight: 750;
+  font-weight: 700;
+  box-shadow: 6px 6px 0 #0D0D0D;
 }
 
 .karaoke-music .karaoke-generate:hover,
-.karaoke-music .karaoke-generate:focus-visible {
-  border-color: #ff78b8;
-  background: #ff78b8;
-  color: #1a1020;
+.karaoke-music .karaoke-generate:focus-visible,
+.karaoke-music .karaoke-generate:active {
+  border-color: #0D0D0D;
+  background: #FF4D94;
+  color: #0D0D0D;
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #0D0D0D;
 }
 
 .karaoke-prompt {
   margin: 0;
-  color: #F3EDE4;
+  padding: 0.45rem 0.6rem;
+  border: 3px solid #0D0D0D;
+  border-radius: 6px;
+  background: #FFF9DB;
+  color: #0D0D0D;
   font-size: 1.45rem;
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: 0.01em;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 .karaoke-prompt-link {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-bottom: 2px solid rgba(212, 163, 89, 0.75);
-  background: transparent;
-  color: #D4A359;
+  display: inline-block;
+  margin: 0 0.08em;
+  padding: 0.04em 0.38em 0.08em;
+  border: 2px solid #0D0D0D;
+  border-radius: 999px;
+  background: #B6FF00;
+  color: #0D0D0D;
   font: inherit;
-  font-weight: 750;
-  line-height: inherit;
+  font-weight: 700;
+  line-height: 1.15;
   cursor: pointer;
+  box-shadow: 3px 3px 0 #0D0D0D;
+}
+
+.karaoke-prompt-link.is-character {
+  background: #FF4D94;
+}
+
+.karaoke-prompt-link.is-setting {
+  background: #00F0FF;
+}
+
+.karaoke-prompt-link.is-theme {
+  background: #FF9000;
+}
+
+.karaoke-prompt-link.is-word {
+  background: #FFE500;
 }
 
 .karaoke-prompt-link:hover,
 .karaoke-prompt-link:focus-visible {
-  color: #F3EDE4;
-  border-bottom-color: #F3EDE4;
+  color: #0D0D0D;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #0D0D0D;
 }
 
 .karaoke-prompt-link:disabled {
@@ -241,12 +285,10 @@
   flex-direction: column;
   gap: 0.85rem;
   padding: 0.7rem 0.8rem;
-  border: 1px solid #4A3E4D;
-  border-radius: 0.9rem;
-  background: #241E28;
-  box-shadow:
-    inset 0 0 0 1px rgba(212, 163, 89, 0.45),
-    0 10px 24px rgba(0, 0, 0, 0.28);
+  border: 4px solid #0D0D0D;
+  border-radius: 8px;
+  background: #FFF9DB;
+  box-shadow: 6px 6px 0 #0D0D0D;
 }
 
 .karaoke-words {
@@ -270,8 +312,10 @@
 }
 
 .word-card-face {
-  --tilt-x: 7deg;
-  --tilt-y: -8deg;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  isolation: isolate;
   display: flex;
   height: 100%;
   min-height: 4.8rem;
@@ -279,24 +323,80 @@
   align-items: center;
   justify-content: center;
   gap: 0.18rem;
+  overflow: hidden;
   text-align: center;
-  border: 1px solid #D4A359;
-  border-radius: 0.7rem;
-  background:
-    linear-gradient(160deg, rgba(243, 237, 228, 0.08), transparent 42%),
-    linear-gradient(180deg, #322A36 0%, #241E28 100%);
-  box-shadow:
-    inset 0 0 0 1px #4A3E4D,
-    0 1px 0 rgba(243, 237, 228, 0.1) inset,
-    0 10px 16px rgba(0, 0, 0, 0.28);
+  border: 4px solid #0D0D0D;
+  border-radius: 6px;
+  background: #B6FF00;
+  box-shadow: 6px 6px 0 #0D0D0D;
   padding: 0.55rem 0.7rem;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  transform-style: preserve-3d;
+  color: #0D0D0D;
+  transform: rotate(-1deg);
+}
+
+.word-card-face::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#0D0D0D 1.1px, transparent 1.2px),
+    linear-gradient(rgba(13, 13, 13, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 13, 13, 0.18) 1px, transparent 1px);
+  background-size: 10px 10px, 10px 10px, 10px 10px;
+  opacity: 0.25;
+  -webkit-mask-image: radial-gradient(circle at top right, black 0%, transparent 65%);
+  mask-image: radial-gradient(circle at top right, black 0%, transparent 65%);
+}
+
+.prompt-card-label,
+.prompt-card-value {
+  position: relative;
+  z-index: 1;
+}
+
+.word-card-face.is-genre,
+.deal-fly[data-fly-id="genre"] .word-card-face {
+  background: #B6FF00;
+  transform: rotate(-1deg);
+}
+
+.word-card-face.is-character,
+.deal-fly[data-fly-id="character"] .word-card-face {
+  background: #FF4D94;
+  transform: rotate(1deg);
+}
+
+.word-card-face.is-setting,
+.deal-fly[data-fly-id="setting"] .word-card-face {
+  background: #00F0FF;
+  transform: rotate(-1deg);
+}
+
+.word-card-face.is-theme,
+.deal-fly[data-fly-id="theme"] .word-card-face {
+  background: #FF9000;
+  transform: rotate(1deg);
+}
+
+.word-card-face.is-word-a,
+.deal-fly[data-fly-id="word-a"] .word-card-face {
+  background: #FFE500;
+  transform: rotate(-1deg);
+}
+
+.word-card-face.is-word-b,
+.deal-fly[data-fly-id="word-b"] .word-card-face {
+  background: #FFE500;
+  transform: rotate(1deg);
 }
 
 .word-card:hover .word-card-face,
 .word-card:focus-visible .word-card-face {
-  border-color: #F3EDE4;
+  border-color: #0D0D0D;
 }
 
 .word-card:disabled {
@@ -304,20 +404,17 @@
 }
 
 .prompt-card-label {
-  color: var(--primary);
+  color: #0D0D0D;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.prompt-card-label::before {
-  content: "♪ ";
 }
 
 .prompt-card-value {
   font-size: 1.12rem;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -337,14 +434,16 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  background: #FFF9DB;
   text-align: center;
 }
 
 .tarot-definition-text {
   margin: 0;
-  color: #F3EDE4;
+  color: #0D0D0D;
   font-size: 1.2rem;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.28;
   text-align: center;
 }
@@ -365,6 +464,8 @@
   align-items: stretch;
   justify-content: center;
   gap: 0.55rem;
+  padding: 0.4rem;
+  background: #FFF9DB;
 }
 
 .deal-piece {
@@ -424,13 +525,21 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 0.9rem;
-  box-shadow: 0 22px 28px rgba(0, 0, 0, 0.4);
+  background: transparent;
 }
 
 .deal-fly[data-fly-id="tarot"] {
-  overflow: hidden;
-  border-radius: 0.9rem;
+  overflow: visible;
+}
+
+.deal-fly[data-fly-id="tarot"] .tarot-badge-wrap,
+.deal-fly[data-fly-id="tarot"] img {
+  width: 100%;
+  height: 100%;
+}
+
+.deal-fly[data-fly-id="tarot"] img {
+  object-fit: contain;
 }
 
 .deal-fly img.is-reversed,
@@ -456,7 +565,7 @@
 .deal-fly .word-card-face,
 .deal-piece.is-held .holo-card,
 .deal-piece.is-entering .holo-card {
-  box-shadow: 0 22px 28px rgba(0, 0, 0, 0.4);
+  box-shadow: 6px 6px 0 #0D0D0D;
 }
 
 @keyframes deal-enter {
@@ -474,13 +583,11 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  border: 1px solid #4A3E4D;
-  border-radius: 0.9rem;
-  background: #241E28;
+  border: 4px solid #0D0D0D;
+  border-radius: 8px;
+  background: #FFF9DB;
   padding: 0.9rem 1rem;
-  box-shadow:
-    inset 0 0 0 1px rgba(212, 163, 89, 0.42),
-    0 8px 18px rgba(0, 0, 0, 0.22);
+  box-shadow: 6px 6px 0 #0D0D0D;
 }
 
 .karaoke-generate-group,
@@ -506,8 +613,8 @@
 
 .karaoke-chords {
   margin: 0;
-  color: #D4A359;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #0D0D0D;
+  font-family: "Space Grotesk", "Arial Black", sans-serif;
   font-size: 1.85rem;
   font-weight: 700;
   line-height: 1.2;
@@ -529,20 +636,46 @@
 .karaoke-transpose {
   display: flex;
   align-items: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 3px solid #0D0D0D;
+  border-radius: 6px;
+  background: #FFF9DB;
+  box-shadow: none;
 }
 
 .karaoke-transpose span {
   min-width: 4.5rem;
   padding: 0 0.25rem;
+  background: #FFF9DB;
+  color: #0D0D0D;
   text-align: center;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.karaoke-step {
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #FFF9DB;
+  color: #0D0D0D;
+  box-shadow: none;
+}
+
+.karaoke-step:hover,
+.karaoke-step:focus-visible,
+.karaoke-step:active {
+  background: #FFE500;
+  color: #0D0D0D;
+  transform: none;
+  box-shadow: none;
 }
 
 .karaoke-tempo {
-  color: var(--muted-foreground);
+  padding: 0.1rem 0.3rem;
+  background: #FFF9DB;
+  color: #0D0D0D;
   font-size: 0.9rem;
 }
 
@@ -552,25 +685,55 @@
   flex: 1;
   align-items: center;
   gap: 0.55rem;
-  color: var(--muted-foreground);
+  color: #0D0D0D;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.9rem;
+  text-transform: uppercase;
 }
 
 .karaoke-tempo-slider input[type="range"] {
   width: 100%;
-  accent-color: var(--primary);
+  accent-color: #FF4D94;
 }
 
 .karaoke-tempo-value {
   min-width: 4.6rem;
-  color: var(--foreground);
+  padding: 0.1rem 0.3rem;
+  background: #FFF9DB;
+  color: #0D0D0D;
   font-weight: 700;
 }
 
 .karaoke-drums,
-.karaoke-music-action {
+.karaoke-music-action,
+.karaoke-back {
   height: 2.5rem;
   padding: 0 0.9rem;
+  border: 3px solid #0D0D0D;
+  border-radius: 6px;
+  background: #fff;
+  color: #0D0D0D;
+  box-shadow: 6px 6px 0 #0D0D0D;
+}
+
+.karaoke-back {
+  width: 2.5rem;
+  padding: 0;
+}
+
+.karaoke-drums:hover,
+.karaoke-drums:focus-visible,
+.karaoke-drums:active,
+.karaoke-music-action:hover,
+.karaoke-music-action:focus-visible,
+.karaoke-music-action:active,
+.karaoke-back:hover,
+.karaoke-back:focus-visible,
+.karaoke-back:active {
+  background: #FFE500;
+  color: #0D0D0D;
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #0D0D0D;
 }
 
 .karaoke-tarot-copy {
@@ -578,16 +741,42 @@
   min-width: 0;
   flex-direction: column;
   gap: 0.9rem;
-  border: 1px solid #4A3E4D;
-  border-radius: 0.9rem;
-  background: #241E28;
+  border: 4px solid #0D0D0D;
+  border-radius: 8px;
+  background: #fff;
   padding: 0.9rem 1rem 1.1rem;
-  box-shadow: inset 0 0 0 1px rgba(212, 163, 89, 0.38);
+  box-shadow: 6px 6px 0 #0D0D0D;
+  color: #0D0D0D;
+}
+
+.tarot-badge-wrap {
+  position: relative;
+  display: inline-flex;
+  overflow: visible;
+}
+
+.tarot-theme-badge {
+  position: absolute;
+  top: -0.7rem;
+  right: -0.85rem;
+  z-index: 3;
+  padding: 0.18rem 0.45rem;
+  border: 3px solid #0D0D0D;
+  border-radius: 4px;
+  background: #FF4D94;
+  color: #0D0D0D;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: rotate(8deg);
+  box-shadow: 3px 3px 0 #0D0D0D;
 }
 
 .holo-scene {
   display: flex;
   justify-content: center;
+  overflow: visible;
   perspective: 680px;
 }
 
@@ -601,16 +790,12 @@
   position: relative;
   width: min(68vw, 15.5rem);
   overflow: hidden;
-  border-radius: 0.9rem;
+  border-radius: 2px;
   transform: rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
   touch-action: none;
-  background: #18131A;
-  border: 2px solid #D4A359;
-  box-shadow:
-    inset 0 0 0 1px #4A3E4D,
-    0 0 22px rgba(255, 120, 210, 0.28),
-    0 18px 40px rgba(0, 0, 0, 0.38);
+  background: transparent;
+  border: 0;
   cursor: pointer;
 }
 
@@ -676,37 +861,40 @@
 }
 
 .holo-keyword {
-  border: 1px solid #4A3E4D;
-  border-radius: 999px;
-  background: #241E28;
+  border: 3px solid #0D0D0D;
+  border-radius: 6px;
+  background: #fff;
   padding: 0.45rem 0.7rem;
-  color: #F3EDE4;
+  color: #0D0D0D;
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
+  box-shadow: 4px 4px 0 #0D0D0D;
 }
 
 .holo-keyword.is-active {
-  border-color: #D4A359;
-  background: #D4A359;
-  color: #18131A;
+  background: #B6FF00;
+  color: #0D0D0D;
 }
 
 .karaoke-tarot-copy h2 {
   margin: 0.2rem 0 0;
+  color: #0D0D0D;
   font-size: 1.4rem;
+  font-weight: 700;
 }
 
 .karaoke-suit {
   margin: 0.2rem 0 0.55rem;
-  color: var(--muted-foreground);
+  color: #0D0D0D;
 }
 
 .karaoke-tarot-copy h3 {
   margin: 0 0 0.35rem;
-  color: var(--primary);
+  color: #0D0D0D;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.8rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -776,11 +964,11 @@
 
 @media (min-width: 1100px) and (min-height: 700px) {
   .karaoke-page {
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: visible;
     gap: 0.55rem;
-    padding: 0.85rem 1.4rem 0.9rem;
+    padding: 0.85rem 1.4rem 1.4rem;
   }
 
   .karaoke-page.is-dealing {
@@ -869,7 +1057,7 @@
 
   .holo-card {
     width: auto;
-    height: 18.5rem;
+    height: 17.4rem;
     flex: 0 0 auto;
   }
 
@@ -907,13 +1095,11 @@
   }
 
   .karaoke-tarot-copy {
-    min-height: 0;
-    flex: 1;
     display: grid;
     grid-template-columns: 1.15fr 1fr 1fr;
     gap: 0.8rem 1.1rem;
-    overflow: hidden;
-    padding: 0.7rem 0.95rem;
+    overflow: visible;
+    padding: 0.9rem 0.95rem 1.1rem;
   }
 
   .karaoke-tarot-copy h2 {

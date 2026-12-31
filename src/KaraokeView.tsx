@@ -106,9 +106,13 @@ export function KaraokeView() {
     const harp = new HarpGliss()
     drumsRef.current = drums
     harpRef.current = harp
+    document.documentElement.classList.add("karaoke-open")
+    document.body.classList.add("karaoke-open")
     return () => {
       drums.dispose()
       harp.dispose()
+      document.documentElement.classList.remove("karaoke-open")
+      document.body.classList.remove("karaoke-open")
     }
   }, [])
 
@@ -332,19 +336,19 @@ export function KaraokeView() {
 
       <p className="karaoke-prompt">
         {capitalize(indefinite(prompt.genre.name))}{" "}
-        <PromptWord disabled={dealing} onClick={() => redeal("genre")}>{prompt.genre.name}</PromptWord>
+        <PromptWord tone="genre" disabled={dealing} onClick={() => redeal("genre")}>{prompt.genre.name}</PromptWord>
         {" song about "}
         {indefinite(prompt.character)}{" "}
-        <PromptWord disabled={dealing} onClick={() => redeal("character")}>{prompt.character}</PromptWord>
+        <PromptWord tone="character" disabled={dealing} onClick={() => redeal("character")}>{prompt.character}</PromptWord>
         {" "}
         {settingLead(prompt.setting)}
-        <PromptWord disabled={dealing} onClick={() => redeal("setting")}>{prompt.setting}</PromptWord>
+        <PromptWord tone="setting" disabled={dealing} onClick={() => redeal("setting")}>{prompt.setting}</PromptWord>
         {" who is thinking about "}
-        <PromptWord disabled={dealing} onClick={() => redeal("theme")}>{prompt.theme}</PromptWord>
+        <PromptWord tone="theme" disabled={dealing} onClick={() => redeal("theme")}>{prompt.theme}</PromptWord>
         {" and must mention "}
-        <PromptWord disabled={dealing} onClick={() => redeal("word-a")}>{prompt.nouns[0]}</PromptWord>
+        <PromptWord tone="word" disabled={dealing} onClick={() => redeal("word-a")}>{prompt.nouns[0]}</PromptWord>
         {" and "}
-        <PromptWord disabled={dealing} onClick={() => redeal("word-b")}>{prompt.nouns[1]}</PromptWord>
+        <PromptWord tone="word" disabled={dealing} onClick={() => redeal("word-b")}>{prompt.nouns[1]}</PromptWord>
         .
       </p>
 
@@ -512,9 +516,12 @@ export function KaraokeView() {
           }}
         >
           {fly.id === "tarot" ? (
-            <img className={fly.reversed ? "is-reversed" : undefined} src={fly.src} alt={fly.value} />
+            <div className="tarot-badge-wrap">
+              <span className="tarot-theme-badge">TAROT THEME</span>
+              <img className={fly.reversed ? "is-reversed" : undefined} src={fly.src} alt={fly.value} />
+            </div>
           ) : (
-            <span className="word-card-face">
+            <span className={`word-card-face is-${fly.id}`}>
               <span className="prompt-card-label">{fly.label}</span>
               <span className="prompt-card-value">{fly.value}</span>
             </span>
@@ -560,13 +567,15 @@ function PromptWord({
   children,
   disabled,
   onClick,
+  tone,
 }: {
   children: ReactNode
   disabled: boolean
   onClick: () => void
+  tone: "genre" | "character" | "setting" | "theme" | "word"
 }) {
   return (
-    <button type="button" className="karaoke-prompt-link" disabled={disabled} onClick={onClick}>
+    <button type="button" className={`karaoke-prompt-link is-${tone}`} disabled={disabled} onClick={onClick}>
       {children}
     </button>
   )
@@ -624,7 +633,7 @@ function WordCard({
       onMouseLeave={resetTilt}
       disabled={disabled}
     >
-      <span ref={faceRef} className="word-card-face">
+      <span ref={faceRef} className={`word-card-face is-${id}`}>
         <span className="prompt-card-label">{label}</span>
         <span className="prompt-card-value">{value}</span>
       </span>
