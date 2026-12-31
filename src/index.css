@@ -411,7 +411,7 @@
 }
 
 .deal-fly img.is-reversed,
-.holo-card.is-reversed img {
+.holo-scene.is-reversed {
   transform: rotate(180deg);
 }
 

@@ -96,7 +96,7 @@ export function HoloCard({ src, alt, children, onClick, disabled, reversed }: Ho
   }, [src])
 
   return (
-    <div className="holo-scene">
+    <div className={reversed ? "holo-scene is-reversed" : "holo-scene"}>
       <div
         ref={cardRef}
         className={reversed ? "holo-card is-reversed" : "holo-card"}
