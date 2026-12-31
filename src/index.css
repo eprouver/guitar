@@ -84,37 +84,37 @@
 }
 
 .dark {
-    --background: oklch(0.17 0.045 260);
-    --foreground: oklch(0.96 0.012 250);
-    --card: oklch(0.22 0.05 260);
-    --card-foreground: oklch(0.96 0.012 250);
-    --popover: oklch(0.22 0.05 260);
-    --popover-foreground: oklch(0.96 0.012 250);
-    --primary: oklch(0.84 0.13 85);
-    --primary-foreground: oklch(0.18 0.04 260);
-    --secondary: oklch(0.28 0.045 260);
-    --secondary-foreground: oklch(0.96 0.012 250);
-    --muted: oklch(0.26 0.04 260);
-    --muted-foreground: oklch(0.78 0.03 250);
-    --accent: oklch(0.3 0.05 260);
-    --accent-foreground: oklch(0.96 0.012 250);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(0.78 0.04 250 / 18%);
-    --input: oklch(0.78 0.04 250 / 20%);
-    --ring: oklch(0.84 0.13 85);
-    --chart-1: oklch(0.84 0.13 85);
-    --chart-2: oklch(0.7 0.08 250);
-    --chart-3: oklch(0.55 0.07 260);
-    --chart-4: oklch(0.42 0.06 260);
-    --chart-5: oklch(0.3 0.05 260);
-    --sidebar: oklch(0.17 0.045 260);
-    --sidebar-foreground: oklch(0.96 0.012 250);
-    --sidebar-primary: oklch(0.84 0.13 85);
-    --sidebar-primary-foreground: oklch(0.18 0.04 260);
-    --sidebar-accent: oklch(0.28 0.045 260);
-    --sidebar-accent-foreground: oklch(0.96 0.012 250);
-    --sidebar-border: oklch(0.78 0.04 250 / 18%);
-    --sidebar-ring: oklch(0.84 0.13 85);
+    --background: #18131A;
+    --foreground: #F3EDE4;
+    --card: #241E28;
+    --card-foreground: #F3EDE4;
+    --popover: #241E28;
+    --popover-foreground: #F3EDE4;
+    --primary: #D4A359;
+    --primary-foreground: #18131A;
+    --secondary: #2E2632;
+    --secondary-foreground: #F3EDE4;
+    --muted: #2E2632;
+    --muted-foreground: #CDBFB3;
+    --accent: #322A36;
+    --accent-foreground: #F3EDE4;
+    --destructive: #E08A7A;
+    --border: #4A3E4D;
+    --input: #4A3E4D;
+    --ring: #D4A359;
+    --chart-1: #D4A359;
+    --chart-2: #CDBFB3;
+    --chart-3: #4A3E4D;
+    --chart-4: #322A36;
+    --chart-5: #241E28;
+    --sidebar: #18131A;
+    --sidebar-foreground: #F3EDE4;
+    --sidebar-primary: #D4A359;
+    --sidebar-primary-foreground: #18131A;
+    --sidebar-accent: #2E2632;
+    --sidebar-accent-foreground: #F3EDE4;
+    --sidebar-border: #4A3E4D;
+    --sidebar-ring: #D4A359;
 }
 
 @layer base {
@@ -123,6 +123,9 @@
     }
   body {
     @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(1100px 640px at 8% -12%, rgba(212, 163, 89, 0.1), transparent 52%),
+      radial-gradient(900px 560px at 100% 0%, rgba(74, 62, 77, 0.7), transparent 48%);
     }
   html {
     @apply font-sans;
@@ -145,6 +148,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #4A3E4D;
+  box-shadow: 0 1px 0 #D4A359;
 }
 
 .karaoke-heading {
@@ -165,6 +171,12 @@
   margin: 0.15rem 0 0;
   font-size: 1.75rem;
   line-height: 1.15;
+}
+
+.karaoke-heading h1::after {
+  content: " ♪";
+  color: #D4A359;
+  font-size: 0.72em;
 }
 
 .karaoke-generate-group {
@@ -193,7 +205,7 @@
 
 .karaoke-prompt {
   margin: 0;
-  color: #f3efe6;
+  color: #F3EDE4;
   font-size: 1.45rem;
   font-weight: 650;
   letter-spacing: 0.01em;
@@ -205,9 +217,9 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-bottom: 2px solid rgba(224, 195, 106, 0.7);
+  border-bottom: 2px solid rgba(212, 163, 89, 0.75);
   background: transparent;
-  color: #e0c36a;
+  color: #D4A359;
   font: inherit;
   font-weight: 750;
   line-height: inherit;
@@ -216,8 +228,8 @@
 
 .karaoke-prompt-link:hover,
 .karaoke-prompt-link:focus-visible {
-  color: #f6e7b2;
-  border-bottom-color: #f6e7b2;
+  color: #F3EDE4;
+  border-bottom-color: #F3EDE4;
 }
 
 .karaoke-prompt-link:disabled {
@@ -228,7 +240,13 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  padding: 0.15rem 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #4A3E4D;
+  border-radius: 0.9rem;
+  background: #241E28;
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 163, 89, 0.45),
+    0 10px 24px rgba(0, 0, 0, 0.28);
 }
 
 .karaoke-words {
@@ -262,22 +280,23 @@
   justify-content: center;
   gap: 0.18rem;
   text-align: center;
-  border: 1px solid rgba(224, 195, 106, 0.42);
+  border: 1px solid #D4A359;
   border-radius: 0.7rem;
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 42%),
-    linear-gradient(180deg, #243656 0%, #1a2740 100%);
-  padding: 0.55rem 0.7rem;
+    linear-gradient(160deg, rgba(243, 237, 228, 0.08), transparent 42%),
+    linear-gradient(180deg, #322A36 0%, #241E28 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    inset 0 0 0 1px #4A3E4D,
+    0 1px 0 rgba(243, 237, 228, 0.1) inset,
     0 10px 16px rgba(0, 0, 0, 0.28);
+  padding: 0.55rem 0.7rem;
   transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transform-style: preserve-3d;
 }
 
 .word-card:hover .word-card-face,
 .word-card:focus-visible .word-card-face {
-  border-color: #e0c36a;
+  border-color: #F3EDE4;
 }
 
 .word-card:disabled {
@@ -290,6 +309,10 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.prompt-card-label::before {
+  content: "♪ ";
 }
 
 .prompt-card-value {
@@ -319,7 +342,7 @@
 
 .tarot-definition-text {
   margin: 0;
-  color: #f3efe6;
+  color: #F3EDE4;
   font-size: 1.2rem;
   font-weight: 650;
   line-height: 1.28;
@@ -451,10 +474,13 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
+  border: 1px solid #4A3E4D;
+  border-radius: 0.9rem;
+  background: #241E28;
   padding: 0.9rem 1rem;
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 163, 89, 0.42),
+    0 8px 18px rgba(0, 0, 0, 0.22);
 }
 
 .karaoke-generate-group,
@@ -480,7 +506,7 @@
 
 .karaoke-chords {
   margin: 0;
-  color: #ffe08a;
+  color: #D4A359;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 1.85rem;
   font-weight: 700;
@@ -552,16 +578,17 @@
   min-width: 0;
   flex-direction: column;
   gap: 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
+  border: 1px solid #4A3E4D;
+  border-radius: 0.9rem;
+  background: #241E28;
   padding: 0.9rem 1rem 1.1rem;
+  box-shadow: inset 0 0 0 1px rgba(212, 163, 89, 0.38);
 }
 
 .holo-scene {
   display: flex;
   justify-content: center;
-  perspective: 900px;
+  perspective: 680px;
 }
 
 .holo-card {
@@ -575,12 +602,21 @@
   width: min(68vw, 15.5rem);
   overflow: hidden;
   border-radius: 0.9rem;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
   transform: rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
   touch-action: none;
-  background: #1a140c;
+  background: #18131A;
+  border: 2px solid #D4A359;
+  box-shadow:
+    inset 0 0 0 1px #4A3E4D,
+    0 0 22px rgba(255, 120, 210, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.38);
   cursor: pointer;
+}
+
+.holo-card img,
+.deal-fly img {
+  filter: saturate(1.38) contrast(1.2);
 }
 
 .holo-card img {
@@ -602,26 +638,49 @@
 }
 
 .holo-foil {
+  overflow: hidden;
+}
+
+.holo-foil {
   background-image:
-    linear-gradient(115deg, transparent 12%, rgba(255, 70, 170, 0.42) 30%, rgba(70, 230, 255, 0.4) 46%, rgba(255, 230, 80, 0.38) 60%, rgba(170, 90, 255, 0.4) 74%, transparent 90%),
-    repeating-linear-gradient(105deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 8px);
-  background-size: 240% 240%, 100% 100%;
-  background-position: var(--hx) var(--hy), 0 0;
+    linear-gradient(118deg, rgba(255, 64, 176, 0.12) 0%, rgba(255, 64, 176, 0.74) 22%, rgba(64, 236, 255, 0.7) 40%, rgba(255, 236, 84, 0.66) 56%, rgba(176, 92, 255, 0.72) 74%, rgba(255, 64, 176, 0.12) 100%),
+    linear-gradient(28deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%),
+    repeating-linear-gradient(105deg, rgba(255, 255, 255, 0.28) 0 2px, transparent 2px 6px);
+  background-size: 260% 260%, 220% 220%, 100% 100%;
+  background-position: var(--hx) var(--hy), var(--hy) var(--hx), 0 0;
+  mix-blend-mode: overlay;
+  opacity: 1;
+}
+
+.holo-foil::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image: linear-gradient(115deg, transparent 8%, rgba(255, 80, 190, 0.55) 28%, rgba(80, 230, 255, 0.5) 46%, rgba(255, 230, 90, 0.48) 62%, rgba(180, 100, 255, 0.52) 78%, transparent 94%);
+  background-size: 240% 240%;
+  background-position: var(--hx) var(--hy);
   mix-blend-mode: color-dodge;
-  opacity: 0.88;
+  opacity: 0.28;
+  pointer-events: none;
 }
 
 .holo-glare {
-  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 16%, transparent 44%);
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.78) 0%, rgba(255, 220, 255, 0.28) 10%, rgba(120, 230, 255, 0.16) 18%, transparent 34%),
+    linear-gradient(125deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
   mix-blend-mode: screen;
+  opacity: 0.88;
 }
 
 .holo-keyword {
-  border: 1px solid rgba(243, 239, 230, 0.45);
+  border: 1px solid #4A3E4D;
   border-radius: 999px;
-  background: rgba(16, 24, 42, 0.92);
+  background: #241E28;
   padding: 0.45rem 0.7rem;
-  color: #f3efe6;
+  color: #F3EDE4;
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
@@ -630,9 +689,9 @@
 }
 
 .holo-keyword.is-active {
-  border-color: #e0c36a;
-  background: #e0c36a;
-  color: #1a140c;
+  border-color: #D4A359;
+  background: #D4A359;
+  color: #18131A;
 }
 
 .karaoke-tarot-copy h2 {
@@ -821,7 +880,7 @@
 
   .karaoke-music {
     display: grid;
-    grid-template-columns: auto minmax(0, 1.35fr) auto minmax(15rem, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) auto minmax(15rem, 1fr) auto;
     align-items: center;
     gap: 0.8rem 1rem;
   }
@@ -870,5 +929,51 @@
   .karaoke-meanings {
     display: contents;
   }
+}
+
+.songbook-page {
+  box-sizing: border-box;
+}
+
+.songbook-header {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #4A3E4D;
+  box-shadow: 0 1px 0 #D4A359;
+}
+
+.songbook-title::after {
+  content: " ♪";
+  color: #D4A359;
+  font-size: 0.72em;
+}
+
+.songbook-invite,
+.songbook-card {
+  border: 1px solid #4A3E4D;
+  background:
+    linear-gradient(160deg, rgba(243, 237, 228, 0.06), transparent 46%),
+    #241E28;
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 163, 89, 0.4),
+    0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.songbook-invite:hover,
+.songbook-card:hover {
+  border-color: #D4A359;
+}
+
+.songbook-rule {
+  height: 0;
+  margin: 0.15rem 0 0.35rem;
+  border: 0;
+  border-top: 1px solid #4A3E4D;
+  box-shadow: 0 1px 0 rgba(212, 163, 89, 0.55);
+}
+
+.song-view-header {
+  border-bottom: 1px solid #4A3E4D;
+  box-shadow: 0 1px 0 #D4A359;
+  background: rgba(24, 19, 26, 0.96);
 }
 

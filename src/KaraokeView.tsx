@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { HoloCard } from "@/HoloCard"
 import { DrumMachine } from "@/lib/drums"
+import { HarpGliss } from "@/lib/harp"
 import {
   capitalize,
   formatTarotName,
@@ -89,9 +90,11 @@ export function KaraokeView() {
   const [pose, setPose] = useState<DealPose | null>(null)
   const [fly, setFly] = useState<FlyState | null>(null)
   const drumsRef = useRef<DrumMachine | null>(null)
+  const harpRef = useRef<HarpGliss | null>(null)
   const stageRef = useRef<HTMLElement | null>(null)
   const poseRef = useRef<DealPose | null>(null)
   const dealEpochRef = useRef(0)
+  const harpCueRef = useRef("")
   poseRef.current = pose
   const chart = useMemo(
     () => renderProgression(prompt.progression, prompt.key, transpose),
@@ -100,8 +103,13 @@ export function KaraokeView() {
 
   useEffect(() => {
     const drums = new DrumMachine()
+    const harp = new HarpGliss()
     drumsRef.current = drums
-    return () => drums.dispose()
+    harpRef.current = harp
+    return () => {
+      drums.dispose()
+      harp.dispose()
+    }
   }, [])
 
   useEffect(() => {
@@ -116,6 +124,21 @@ export function KaraokeView() {
     const direction = deal.directions[id] ?? "top"
     setPose(measureDealPose(stageRef.current, id, direction))
   }, [deal, prompt])
+
+  useEffect(() => {
+    if (!deal || deal.phase !== "entering" || !pose) {
+      return
+    }
+    if (prefersReducedMotion()) {
+      return
+    }
+    const cue = `${dealEpochRef.current}:${deal.index}:${deal.ids[deal.index]}`
+    if (harpCueRef.current === cue) {
+      return
+    }
+    harpCueRef.current = cue
+    harpRef.current?.play()
+  }, [deal, pose])
 
   useEffect(() => {
     if (!deal) {
@@ -223,6 +246,7 @@ export function KaraokeView() {
   }
 
   function redeal(id: DealId) {
+    harpRef.current?.unlock()
     const item = wordCards(prompt).find((cardItem) => cardItem.id === id)
     if (id === "tarot") {
       applyPrompt(rerollTarot(prompt), false, ["tarot"])
@@ -235,6 +259,7 @@ export function KaraokeView() {
   }
 
   function generate() {
+    harpRef.current?.unlock()
     applyPrompt(generateKaraokePrompt(), true, [...DEAL_IDS])
     setTranspose(0)
   }
@@ -353,26 +378,26 @@ export function KaraokeView() {
                 alt={formatTarotName(card)}
                 disabled={dealing}
                 reversed={prompt.meaningSide === "shadow"}
-                onClick={() => applyPrompt(rerollTarot(prompt), false, ["tarot"])}
+                onClick={() => {
+                  harpRef.current?.unlock()
+                  applyPrompt(rerollTarot(prompt), false, ["tarot"])
+                }}
               />
             </div>
             <KeywordColumn
               keywords={card.keywords}
               theme={prompt.theme}
               dealing={dealing}
-              onPick={(keyword) => applyPrompt(setTheme(prompt, keyword), false, ["theme"])}
+              onPick={(keyword) => {
+                harpRef.current?.unlock()
+                applyPrompt(setTheme(prompt, keyword), false, ["theme"])
+              }}
             />
           </div>
         </div>
       </section>
 
-      <section className="karaoke-music" aria-label="Generate, chords, transpose, tempo, and drums">
-        <div className="karaoke-generate-group">
-          <Button className="karaoke-generate" onClick={generate}>
-            <Shuffle />
-            Generate
-          </Button>
-        </div>
+      <section className="karaoke-music" aria-label="Chords, transpose, tempo, drums, and Generate">
         <div className="karaoke-chord-group">
           <p className="karaoke-chords">{chart.chords.join("   ")}</p>
           <div className="karaoke-chord-actions">
@@ -431,6 +456,12 @@ export function KaraokeView() {
             {playing ? "Stop drums" : "Play drums"}
           </Button>
           {drumError ? <span className="karaoke-tempo">{drumError}</span> : null}
+        </div>
+        <div className="karaoke-generate-group">
+          <Button className="karaoke-generate" onClick={generate}>
+            <Shuffle />
+            Generate
+          </Button>
         </div>
       </section>
 

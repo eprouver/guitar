@@ -54,11 +54,11 @@ function SongIndex() {
   }, [query])
 
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-4 py-6 sm:px-6">
-      <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="songbook-page mx-auto flex min-h-svh w-full max-w-5xl flex-col px-4 py-6 sm:px-6">
+      <header className="songbook-header mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-medium tracking-[0.22em] text-primary uppercase">Guitar songbook</p>
-          <h1 className="mt-2 font-heading text-3xl tracking-tight sm:text-4xl">Chords and lyrics</h1>
+          <h1 className="songbook-title mt-2 font-heading text-3xl tracking-tight sm:text-4xl">Chords and lyrics</h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             Open a chart, transpose it, and play from the page. Search the library, then add more
             <code className="mx-1 rounded bg-muted px-1.5 py-0.5 text-foreground">.txt</code>
@@ -72,14 +72,16 @@ function SongIndex() {
 
       <a
         href="#/karaoke"
-        className="mb-4 block rounded-xl border border-primary/40 bg-card p-4 transition-colors hover:border-primary hover:bg-accent"
+        className="songbook-invite mb-4 block rounded-xl p-4 transition-colors"
       >
         <p className="text-xs font-medium tracking-[0.22em] text-primary uppercase">Play a new song</p>
-        <h2 className="mt-1 font-heading text-xl">Kamakazee Karaoke</h2>
+        <h2 className="mt-1 font-heading text-xl">Kamakazee Karaoke ♫</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Generate a random prompt, chord progression, tarot theme, and drum groove.
         </p>
       </a>
+
+      <hr className="songbook-rule" />
 
       <label className="relative mb-4 block">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -103,7 +105,7 @@ function SongIndex() {
             <li key={song.id}>
               <a
                 href={`#/song/${song.id}`}
-                className="block rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50 hover:bg-accent"
+                className="songbook-card block rounded-xl p-4 transition-colors"
               >
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="font-heading text-lg">{song.meta.title}</h2>
@@ -160,7 +162,7 @@ function SongView({ song }: { song: ParsedSong }) {
 
   return (
     <div className="flex h-svh flex-col overflow-hidden">
-      <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur">
+      <header className="song-view-header sticky top-0 z-10 backdrop-blur">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="icon" onClick={() => { window.location.hash = "#/" }} aria-label="Back to song list">

@@ -24,8 +24,8 @@ export function HoloCard({ src, alt, children, onClick, disabled, reversed }: Ho
     idleStartRef.current = performance.now()
 
     const setPose = (x: number, y: number) => {
-      const rotateY = (x - 0.5) * 28
-      const rotateX = (0.5 - y) * 22
+      const rotateY = (x - 0.5) * 52
+      const rotateX = (0.5 - y) * 40
       card.style.setProperty("--mx", `${(x * 100).toFixed(2)}%`)
       card.style.setProperty("--my", `${(y * 100).toFixed(2)}%`)
       card.style.setProperty("--rx", `${rotateX.toFixed(2)}deg`)
@@ -69,8 +69,8 @@ export function HoloCard({ src, alt, children, onClick, disabled, reversed }: Ho
     const tick = (now: number) => {
       if (!interactingRef.current) {
         const t = (now - idleStartRef.current) / 1000
-        const x = 0.5 + Math.sin(t * 0.55) * 0.28
-        const y = 0.5 + Math.cos(t * 0.38) * 0.22
+        const x = 0.5 + Math.sin(t * 0.7) * 0.46
+        const y = 0.5 + Math.cos(t * 0.5) * 0.36
         setPose(x, y)
       }
       frame = window.requestAnimationFrame(tick)

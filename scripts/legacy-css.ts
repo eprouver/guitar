@@ -95,7 +95,7 @@ export function legacyCssFallback(): Plugin {
 
 function legacyBaseCss(): string {
   return [
-    "html,body{background:#10182a;color:#f3efe6}",
+    "html,body{background:#18131A;color:#F3EDE4}",
     "body{margin:0}",
     "#root{min-height:100vh}",
     "a{color:inherit}",
