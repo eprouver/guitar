@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react"
 import { flushSync } from "react-dom"
 import { ChevronLeft, Minus, Pause, Play, Plus, Shuffle } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -6,8 +6,10 @@ import { Button } from "@/components/ui/button"
 import { HoloCard } from "@/HoloCard"
 import { DrumMachine } from "@/lib/drums"
 import {
+  capitalize,
   formatTarotName,
   generateKaraokePrompt,
+  indefinite,
   renderProgression,
   rerollCharacter,
   rerollGenre,
@@ -17,15 +19,16 @@ import {
   rerollTarot,
   rerollTheme,
   setTheme,
+  settingLead,
   tarotImageSrc,
   type KaraokePrompt,
 } from "@/lib/karaoke"
 
 const TEMPO_MIN = 50
 const TEMPO_MAX = 200
-const HOLD_MS = 340
-const SETTLE_MS = 460
-const STAGGER_MS = 70
+const ENTER_MS = 280
+const HOLD_MS = 520
+const SETTLE_MS = 420
 
 const WORD_IDS = [
   "genre",
@@ -39,20 +42,24 @@ const WORD_IDS = [
 ] as const
 
 const DEAL_IDS = [...WORD_IDS, "tarot"] as const
+const DIRECTIONS = ["left", "right", "top", "bottom"] as const
 
 type WordId = (typeof WORD_IDS)[number]
 type DealId = (typeof DEAL_IDS)[number]
-type DealPhase = "held" | "settling"
+type DealPhase = "entering" | "held" | "settling"
+type Direction = (typeof DIRECTIONS)[number]
 
 type DealState = {
   ids: DealId[]
+  index: number
   phase: DealPhase
+  directions: Partial<Record<DealId, Direction>>
   viaViewTransition: boolean
 }
 
 type DealPose = {
-  transform: string
-  delay: number
+  from: string
+  hold: string
 }
 
 export function KaraokeView() {
@@ -62,7 +69,7 @@ export function KaraokeView() {
   const [playing, setPlaying] = useState(false)
   const [drumError, setDrumError] = useState("")
   const [deal, setDeal] = useState<DealState | null>(null)
-  const [poses, setPoses] = useState<Partial<Record<DealId, DealPose>>>({})
+  const [pose, setPose] = useState<DealPose | null>(null)
   const drumsRef = useRef<DrumMachine | null>(null)
   const stageRef = useRef<HTMLElement | null>(null)
   const chart = useMemo(
@@ -81,28 +88,36 @@ export function KaraokeView() {
   }, [tempo, prompt.genre.feel])
 
   useLayoutEffect(() => {
-    if (!deal || deal.phase !== "held") {
+    if (!deal || deal.phase !== "entering") {
       return
     }
-    setPoses(measureDealPoses(stageRef.current, deal.ids))
-    deal.ids.forEach((id, index) => {
-      document.documentElement.style.setProperty(`--deal-delay-${id}`, `${index * STAGGER_MS}ms`)
-    })
+    const id = deal.ids[deal.index]
+    const direction = deal.directions[id] ?? "top"
+    setPose(measureDealPose(stageRef.current, id, direction))
   }, [deal, prompt])
 
   useEffect(() => {
     if (!deal) {
       return
     }
+    if (deal.phase === "entering") {
+      const timer = window.setTimeout(() => setDeal({ ...deal, phase: "held" }), ENTER_MS)
+      return () => window.clearTimeout(timer)
+    }
     if (deal.phase === "held") {
       const timer = window.setTimeout(() => beginSettle(deal), HOLD_MS)
       return () => window.clearTimeout(timer)
     }
-    const lastDelay = Math.max(0, deal.ids.length - 1) * STAGGER_MS
     const timer = window.setTimeout(() => {
+      const nextIndex = deal.index + 1
+      if (nextIndex < deal.ids.length) {
+        setPose(null)
+        setDeal({ ...deal, index: nextIndex, phase: "entering" })
+        return
+      }
       setDeal(null)
-      setPoses({})
-    }, SETTLE_MS + lastDelay + 40)
+      setPose(null)
+    }, SETTLE_MS)
     return () => window.clearTimeout(timer)
   }, [deal])
 
@@ -124,15 +139,33 @@ export function KaraokeView() {
     }
     if (prefersReducedMotion()) {
       setDeal(null)
-      setPoses({})
+      setPose(null)
       return
     }
-    setPoses({})
+    const directions: Partial<Record<DealId, Direction>> = {}
+    for (const id of ids) {
+      directions[id] = DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)]
+    }
+    setPose(null)
     setDeal({
       ids,
-      phase: "held",
+      index: 0,
+      phase: "entering",
+      directions,
       viaViewTransition: supportsViewTransitions(),
     })
+  }
+
+  function redeal(id: DealId) {
+    const item = wordCards(prompt, chart.key).find((cardItem) => cardItem.id === id)
+    if (id === "tarot") {
+      applyPrompt(rerollTarot(prompt), false, ["tarot"])
+      return
+    }
+    if (!item) {
+      return
+    }
+    applyPrompt(item.reroll(prompt), id === "genre", [id])
   }
 
   function generate() {
@@ -169,16 +202,14 @@ export function KaraokeView() {
   const card = prompt.tarot
   const dealing = deal !== null
   const words = wordCards(prompt, chart.key)
-  const held = deal?.phase === "held"
-  const settling = deal?.phase === "settling"
+  const activeId = deal?.ids[deal.index]
 
   return (
     <div
       className={[
         "karaoke-page",
         dealing ? "is-dealing" : "",
-        held ? "is-held" : "",
-        settling ? "is-settling" : "",
+        deal ? `is-${deal.phase}` : "",
         deal?.viaViewTransition ? "uses-vt" : "",
       ].filter(Boolean).join(" ")}
     >
@@ -202,36 +233,43 @@ export function KaraokeView() {
         </Button>
       </header>
 
-      <p className="karaoke-prompt">{prompt.sentence}</p>
+      <p className="karaoke-prompt">
+        {capitalize(indefinite(prompt.genre.name))}{" "}
+        <PromptWord disabled={dealing} onClick={() => redeal("genre")}>{prompt.genre.name}</PromptWord>
+        {" song about "}
+        {indefinite(prompt.character)}{" "}
+        <PromptWord disabled={dealing} onClick={() => redeal("character")}>{prompt.character}</PromptWord>
+        {" "}
+        {settingLead(prompt.setting)}
+        <PromptWord disabled={dealing} onClick={() => redeal("setting")}>{prompt.setting}</PromptWord>
+        {" who is thinking about "}
+        <PromptWord disabled={dealing} onClick={() => redeal("theme")}>{prompt.theme}</PromptWord>
+        {" and must mention "}
+        <PromptWord disabled={dealing} onClick={() => redeal("word-a")}>{prompt.nouns[0]}</PromptWord>
+        {" and "}
+        <PromptWord disabled={dealing} onClick={() => redeal("word-b")}>{prompt.nouns[1]}</PromptWord>
+        .
+      </p>
 
       <section ref={stageRef} className="karaoke-stage" aria-label="Song prompt">
         <div className="karaoke-words">
-          {words.map((item, index) => (
+          {words.map((item) => (
             <WordCard
               key={item.id}
               id={item.id}
               label={item.label}
               value={item.value}
-              pose={poses[item.id]}
-              dealing={deal?.ids.includes(item.id) ?? false}
-              held={held && (deal?.ids.includes(item.id) ?? false)}
-              settling={settling && (deal?.ids.includes(item.id) ?? false)}
-              delay={(deal?.ids.indexOf(item.id) ?? index) * STAGGER_MS}
+              pose={activeId === item.id ? pose : null}
+              dealClass={[dealClass(item.id, deal), activeId === item.id && pose ? "has-pose" : ""].filter(Boolean).join(" ")}
               disabled={dealing}
-              onClick={() => applyPrompt(item.reroll(prompt), item.id === "genre", [item.id])}
+              onClick={() => redeal(item.id)}
             />
           ))}
         </div>
         <div
-          className={[
-            "karaoke-tarot-slot",
-            "deal-piece",
-            deal?.ids.includes("tarot") ? "is-dealing" : "",
-            held && deal?.ids.includes("tarot") ? "is-held" : "",
-            settling && deal?.ids.includes("tarot") ? "is-settling" : "",
-          ].filter(Boolean).join(" ")}
+          className={["karaoke-tarot-slot", "deal-piece", dealClass("tarot", deal), activeId === "tarot" && pose ? "has-pose" : ""].filter(Boolean).join(" ")}
           data-card-id="tarot"
-          style={dealStyle("tarot", poses.tarot, deal?.ids.includes("tarot") ? deal.ids.indexOf("tarot") * STAGGER_MS : 0, deal?.ids.includes("tarot") ?? false)}
+          style={dealStyle("tarot", activeId === "tarot" ? pose : null, deal?.phase === "settling" && activeId === "tarot")}
         >
           <HoloCard
             src={tarotImageSrc(card)}
@@ -346,30 +384,41 @@ export function KaraokeView() {
   )
 }
 
+function PromptWord({
+  children,
+  disabled,
+  onClick,
+}: {
+  children: ReactNode
+  disabled: boolean
+  onClick: () => void
+}) {
+  return (
+    <button type="button" className="karaoke-prompt-link" disabled={disabled} onClick={onClick}>
+      {children}
+    </button>
+  )
+}
+
 function WordCard({
   id,
   label,
   value,
   pose,
-  dealing,
-  held,
-  settling,
-  delay,
+  dealClass: pieceClass,
   disabled,
   onClick,
 }: {
   id: WordId
   label: string
   value: string
-  pose?: DealPose
-  dealing: boolean
-  held: boolean
-  settling: boolean
-  delay: number
+  pose: DealPose | null
+  dealClass: string
   disabled: boolean
   onClick: () => void
 }) {
   const faceRef = useRef<HTMLSpanElement>(null)
+  const dealing = pieceClass.length > 0
 
   function tiltFromEvent(event: MouseEvent<HTMLButtonElement>) {
     const face = faceRef.current
@@ -396,14 +445,8 @@ function WordCard({
     <button
       type="button"
       data-card-id={id}
-      className={[
-        "word-card",
-        "deal-piece",
-        dealing ? "is-dealing" : "",
-        held ? "is-held" : "",
-        settling ? "is-settling" : "",
-      ].filter(Boolean).join(" ")}
-      style={dealStyle(id, pose, delay, dealing)}
+      className={["word-card", "deal-piece", pieceClass].filter(Boolean).join(" ")}
+      style={dealStyle(id, pose, pieceClass.includes("is-settling"))}
       onClick={onClick}
       onMouseMove={tiltFromEvent}
       onMouseLeave={resetTilt}
@@ -430,44 +473,74 @@ function wordCards(prompt: KaraokePrompt, displayKey: string) {
   ]
 }
 
-function dealStyle(id: DealId, pose: DealPose | undefined, delay: number, dealing: boolean): CSSProperties {
-  const style: CSSProperties & Record<string, string> = {
-    "--deal-delay": `${delay}ms`,
+function dealClass(id: DealId, deal: DealState | null): string {
+  if (!deal || !deal.ids.includes(id)) {
+    return ""
   }
+  const index = deal.ids.indexOf(id)
+  if (index < deal.index) {
+    return "is-landed"
+  }
+  if (index > deal.index) {
+    return "is-waiting"
+  }
+  if (deal.phase === "entering") {
+    return "is-entering"
+  }
+  if (deal.phase === "held") {
+    return "is-held"
+  }
+  return "is-settling"
+}
+
+function dealStyle(id: DealId, pose: DealPose | null, settling: boolean): CSSProperties {
+  const style: CSSProperties & Record<string, string> = {}
   if (pose) {
-    style["--deal-transform"] = pose.transform
+    style["--deal-from"] = pose.from
+    style["--deal-hold"] = pose.hold
   }
-  if (dealing) {
+  if (settling) {
     style.viewTransitionName = `deal-${id}`
   }
   return style
 }
 
-function measureDealPoses(stage: HTMLElement | null, ids: DealId[]): Partial<Record<DealId, DealPose>> {
-  const poses: Partial<Record<DealId, DealPose>> = {}
+function measureDealPose(stage: HTMLElement | null, id: DealId, direction: Direction): DealPose | null {
   if (!stage) {
-    return poses
+    return null
+  }
+  const node = stage.querySelector(`[data-card-id="${id}"]`)
+  if (!node) {
+    return null
   }
   const table = stage.getBoundingClientRect()
-  ids.forEach((id, index) => {
-    const node = stage.querySelector(`[data-card-id="${id}"]`)
-    if (!node) {
-      return
-    }
-    const rect = node.getBoundingClientRect()
-    const slotX = rect.left + rect.width / 2
-    const slotY = rect.top + rect.height / 2
-    const fan = (index - (ids.length - 1) / 2) * Math.min(78, table.width / Math.max(ids.length + 1, 2))
-    const heldX = table.left + table.width * 0.46 + fan
-    const heldY = table.top + Math.min(78, table.height * 0.18) + (index % 2) * 16
-    const rotate = (index % 2 === 0 ? -1 : 1) * (7 + (index % 3) * 2)
-    const scale = ids.length === 1 ? 1.22 : 1.34
-    poses[id] = {
-      transform: `translate(${(heldX - slotX).toFixed(1)}px, ${(heldY - slotY).toFixed(1)}px) rotate(${rotate}deg) scale(${scale})`,
-      delay: index * STAGGER_MS,
-    }
-  })
-  return poses
+  const rect = node.getBoundingClientRect()
+  const slotX = rect.left + rect.width / 2
+  const slotY = rect.top + rect.height / 2
+  const slotWidth = (node as HTMLElement).offsetWidth || rect.width
+  const heldX = table.left + table.width / 2
+  const heldY = Math.max(table.top + 120, Math.min(window.innerHeight * 0.38, table.top + table.height / 2))
+  const target = id === "tarot" ? 320 : 560
+  const scale = Math.max(1.7, Math.min(2.8, target / Math.max(slotWidth, 1)))
+  const rotate = direction === "left" || direction === "top" ? -6 : 6
+  const dx = heldX - slotX
+  const dy = heldY - slotY
+  const slide = 180
+  let fromX = dx
+  let fromY = dy
+  if (direction === "left") {
+    fromX -= slide
+  } else if (direction === "right") {
+    fromX += slide
+  } else if (direction === "top") {
+    fromY -= slide
+  } else {
+    fromY += slide
+  }
+  return {
+    from: `translate(${fromX.toFixed(1)}px, ${fromY.toFixed(1)}px) rotate(${rotate}deg) scale(0)`,
+    hold: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${rotate}deg) scale(${scale.toFixed(2)})`,
+  }
 }
 
 function supportsViewTransitions(): boolean {

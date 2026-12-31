@@ -216,11 +216,11 @@ export function rerollNoun(prompt: KaraokePrompt, index: 0 | 1): KaraokePrompt {
 function withSentence(prompt: KaraokePrompt): KaraokePrompt {
   const settingPhrase = formatSetting(prompt.setting)
   const sentence = [
-    `${capitalize(indefinite(prompt.genre.name))} "${prompt.genre.name}" song`,
-    `about ${indefinite(prompt.character)} "${prompt.character}"`,
+    `${capitalize(indefinite(prompt.genre.name))} ${prompt.genre.name} song`,
+    `about ${indefinite(prompt.character)} ${prompt.character}`,
     settingPhrase,
-    `who is thinking about "${prompt.theme}"`,
-    `and must mention "${prompt.nouns[0]}" and "${prompt.nouns[1]}"`,
+    `who is thinking about ${prompt.theme}`,
+    `and must mention ${prompt.nouns[0]} and ${prompt.nouns[1]}`,
   ].join(" ") + "."
   return {
     ...prompt,
@@ -297,20 +297,24 @@ function pickTwoNouns(): [string, string] {
 }
 
 function formatSetting(setting: string): string {
-  if (TIME_SETTINGS.has(setting)) {
-    return `at "${setting}"`
-  }
-  if (MASS_SETTINGS.has(setting)) {
-    return `in the "${setting}"`
-  }
-  return `${indefinite(setting)} "${setting}"`.replace(/^an /, "in an ").replace(/^a /, "in a ")
+  return `${settingLead(setting)}${setting}`
 }
 
-function indefinite(phrase: string): string {
+export function settingLead(setting: string): string {
+  if (TIME_SETTINGS.has(setting)) {
+    return "at "
+  }
+  if (MASS_SETTINGS.has(setting)) {
+    return "in the "
+  }
+  return indefinite(setting) === "an" ? "in an " : "in a "
+}
+
+export function indefinite(phrase: string): string {
   return /^[aeiou]/i.test(phrase) ? "an" : "a"
 }
 
-function capitalize(value: string): string {
+export function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1)
 }
 
