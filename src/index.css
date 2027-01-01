@@ -1273,3 +1273,43 @@ body.karaoke-open {
   background: rgba(24, 19, 26, 0.96);
 }
 
+.song-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.song-chart-block,
+.song-pair {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.song-speed-slider {
+  width: 8.5rem;
+  max-width: 100%;
+  accent-color: #D4A359;
+}
+
+@media (orientation: landscape) and (min-width: 900px) {
+  .song-view-toolbar,
+  .song-chart-article {
+    max-width: none;
+  }
+
+  .song-chart {
+    display: block;
+    column-count: 2;
+    column-gap: 2.75rem;
+    column-fill: balance;
+  }
+
+  .song-chart-block {
+    margin: 0 0 0.25rem;
+  }
+
+  .song-speed-slider {
+    width: 11rem;
+  }
+}
+

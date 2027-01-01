@@ -13,6 +13,30 @@ import { KaraokeView } from "@/KaraokeView"
 import { getSong, songs } from "@/lib/songs"
 
 const FONT_SIZES = [16, 18, 20, 22, 26, 30]
+const SCROLL_SPEED_KEY = "songbook-scroll-speed"
+const DEFAULT_SCROLL_SPEED = 36
+const MIN_SCROLL_SPEED = 12
+const MAX_SCROLL_SPEED = 120
+
+function readScrollSpeed() {
+  try {
+    const stored = Number(sessionStorage.getItem(SCROLL_SPEED_KEY))
+    if (Number.isFinite(stored)) {
+      return Math.min(MAX_SCROLL_SPEED, Math.max(MIN_SCROLL_SPEED, stored))
+    }
+  } catch {
+    return DEFAULT_SCROLL_SPEED
+  }
+  return DEFAULT_SCROLL_SPEED
+}
+
+function writeScrollSpeed(speed: number) {
+  try {
+    sessionStorage.setItem(SCROLL_SPEED_KEY, String(speed))
+  } catch {
+    // Session storage can be blocked; the in-memory speed still applies.
+  }
+}
 
 export default function App() {
   const route = useHashRoute()
@@ -127,10 +151,16 @@ function SongView({ song }: { song: ParsedSong }) {
   const [transpose, setTranspose] = useState(0)
   const [fontIndex, setFontIndex] = useState(() => (window.innerWidth < 640 ? 0 : 2))
   const [scrolling, setScrolling] = useState(false)
+  const [scrollSpeed, setScrollSpeed] = useState(readScrollSpeed)
   const scrollerRef = useRef<HTMLDivElement>(null)
+  const speedRef = useRef(scrollSpeed)
   const useFlats = prefersFlats(song.meta.key)
   const fontSize = FONT_SIZES[fontIndex]
   const displayKey = song.meta.key ? transposeKey(song.meta.key, transpose) : ""
+
+  useEffect(() => {
+    speedRef.current = scrollSpeed
+  }, [scrollSpeed])
 
   useEffect(() => {
     if (!scrolling) {
@@ -144,11 +174,10 @@ function SongView({ song }: { song: ParsedSong }) {
     let frame = 0
     let position = node.scrollTop
     let lastTime = performance.now()
-    const pixelsPerSecond = 36
     const tick = (now: number) => {
       const elapsed = Math.min(64, now - lastTime)
       lastTime = now
-      position += (pixelsPerSecond * elapsed) / 1000
+      position += (speedRef.current * elapsed) / 1000
       node.scrollTop = position
       if (node.scrollTop + node.clientHeight >= node.scrollHeight - 2) {
         setScrolling(false)
@@ -163,7 +192,7 @@ function SongView({ song }: { song: ParsedSong }) {
   return (
     <div className="flex h-svh flex-col overflow-hidden">
       <header className="song-view-header sticky top-0 z-10 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-4 py-3 sm:px-6">
+        <div className="song-view-toolbar mx-auto flex w-full max-w-5xl flex-col gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="icon" onClick={() => { window.location.hash = "#/" }} aria-label="Back to song list">
               <ChevronLeft />
@@ -226,12 +255,30 @@ function SongView({ song }: { song: ParsedSong }) {
               {scrolling ? <Pause /> : <Play />}
               {scrolling ? "Pause" : "Auto-scroll"}
             </Button>
+            <label className="song-speed flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
+              <span className="text-xs font-medium whitespace-nowrap">Speed</span>
+              <input
+                type="range"
+                min={MIN_SCROLL_SPEED}
+                max={MAX_SCROLL_SPEED}
+                step={2}
+                value={scrollSpeed}
+                onChange={(event) => {
+                  const next = Number(event.target.value)
+                  setScrollSpeed(next)
+                  writeScrollSpeed(next)
+                }}
+                aria-label="Auto-scroll speed"
+                className="song-speed-slider"
+              />
+              <span className="min-w-8 text-xs font-medium tabular-nums">{scrollSpeed}</span>
+            </label>
           </div>
         </div>
       </header>
 
       <div ref={scrollerRef} className="min-h-0 flex-1 overflow-auto">
-        <article className="mx-auto w-full max-w-5xl overflow-x-auto px-4 py-6 sm:px-6" style={{ fontSize }}>
+        <article className="song-chart-article mx-auto w-full max-w-5xl overflow-x-auto px-4 py-6 sm:px-6" style={{ fontSize }}>
           <div className="mb-5 flex flex-wrap gap-1.5 sm:hidden">
             {displayKey ? <Badge>{displayKey}</Badge> : null}
             {song.meta.capo ? <Badge variant="secondary">Capo {song.meta.capo}</Badge> : null}
@@ -253,28 +300,28 @@ function SongBody({
   useFlats: boolean
 }) {
   return (
-    <div className="space-y-1 font-mono leading-relaxed">
+    <div className="song-chart font-mono leading-relaxed">
       {lines.map((line, index) => {
         if (line.type === "blank") {
-          return <div key={index} className="h-4" />
+          return <div key={index} className="song-chart-block h-4" />
         }
         if (line.type === "section") {
           return (
-            <h2 key={index} className="pt-4 font-sans text-[0.8em] font-semibold tracking-[0.18em] text-primary uppercase">
+            <h2 key={index} className="song-chart-block pt-4 font-sans text-[0.8em] font-semibold tracking-[0.18em] text-primary uppercase">
               {line.text}
             </h2>
           )
         }
         if (line.type === "comment") {
           return (
-            <p key={index} className="font-sans text-[0.85em] text-muted-foreground italic">
+            <p key={index} className="song-chart-block font-sans text-[0.85em] text-muted-foreground italic">
               {line.text}
             </p>
           )
         }
         if (line.type === "lyrics") {
           return (
-            <p key={index} className="whitespace-pre-wrap text-foreground">
+            <p key={index} className="song-chart-block whitespace-pre-wrap text-foreground">
               {line.lyrics}
             </p>
           )
@@ -283,14 +330,14 @@ function SongBody({
         const chords = transposeChordLine(line.chords, transpose, useFlats)
         if (line.type === "chords") {
           return (
-            <p key={index} className="whitespace-pre text-primary">
+            <p key={index} className="song-chart-block whitespace-pre text-primary">
               {chords}
             </p>
           )
         }
 
         return (
-          <div key={index}>
+          <div key={index} className="song-chart-block song-pair">
             <p className="whitespace-pre text-primary">{chords || " "}</p>
             <p className="whitespace-pre text-foreground">{line.lyrics}</p>
           </div>
