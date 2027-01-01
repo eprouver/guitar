@@ -12,15 +12,22 @@ import type { ParsedSong, SongLine } from "@/lib/parseSong"
 import { KaraokeView } from "@/KaraokeView"
 import { getSong, songs } from "@/lib/songs"
 
-const FONT_SIZES = [16, 18, 20, 22, 26, 30]
-const SCROLL_SPEED_KEY = "songbook-scroll-speed"
+const FONT_SIZES = [12, 14, 16, 18, 20, 22, 26, 30]
 const DEFAULT_SCROLL_SPEED = 36
 const MIN_SCROLL_SPEED = 12
 const MAX_SCROLL_SPEED = 120
 
-function readScrollSpeed() {
+function scrollSpeedKey(songId: string) {
+  return `songbook-scroll-speed:${songId}`
+}
+
+function readScrollSpeed(songId: string) {
   try {
-    const stored = Number(sessionStorage.getItem(SCROLL_SPEED_KEY))
+    const raw = localStorage.getItem(scrollSpeedKey(songId))
+    if (raw == null || raw === "") {
+      return DEFAULT_SCROLL_SPEED
+    }
+    const stored = Number(raw)
     if (Number.isFinite(stored)) {
       return Math.min(MAX_SCROLL_SPEED, Math.max(MIN_SCROLL_SPEED, stored))
     }
@@ -30,11 +37,11 @@ function readScrollSpeed() {
   return DEFAULT_SCROLL_SPEED
 }
 
-function writeScrollSpeed(speed: number) {
+function writeScrollSpeed(songId: string, speed: number) {
   try {
-    sessionStorage.setItem(SCROLL_SPEED_KEY, String(speed))
+    localStorage.setItem(scrollSpeedKey(songId), String(speed))
   } catch {
-    // Session storage can be blocked; the in-memory speed still applies.
+    // Local storage can be blocked; the in-memory speed still applies.
   }
 }
 
@@ -149,9 +156,9 @@ function SongIndex() {
 
 function SongView({ song }: { song: ParsedSong }) {
   const [transpose, setTranspose] = useState(0)
-  const [fontIndex, setFontIndex] = useState(() => (window.innerWidth < 640 ? 0 : 2))
+  const [fontIndex, setFontIndex] = useState(() => (window.innerWidth < 640 ? 2 : 4))
   const [scrolling, setScrolling] = useState(false)
-  const [scrollSpeed, setScrollSpeed] = useState(readScrollSpeed)
+  const [scrollSpeed, setScrollSpeed] = useState(() => readScrollSpeed(song.id))
   const scrollerRef = useRef<HTMLDivElement>(null)
   const speedRef = useRef(scrollSpeed)
   const useFlats = prefersFlats(song.meta.key)
@@ -266,7 +273,7 @@ function SongView({ song }: { song: ParsedSong }) {
                 onChange={(event) => {
                   const next = Number(event.target.value)
                   setScrollSpeed(next)
-                  writeScrollSpeed(next)
+                  writeScrollSpeed(song.id, next)
                 }}
                 aria-label="Auto-scroll speed"
                 className="song-speed-slider"
@@ -300,7 +307,7 @@ function SongBody({
   useFlats: boolean
 }) {
   return (
-    <div className="song-chart font-mono leading-relaxed">
+    <div className="song-chart font-mono">
       {lines.map((line, index) => {
         if (line.type === "blank") {
           return <div key={index} className="song-chart-block h-4" />

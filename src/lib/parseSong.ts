@@ -142,7 +142,21 @@ export function parseSong(fileName: string, source: string): ParsedSong {
 
     if (isChordLine(raw)) {
       const chords = normalizeChordLine(raw).replace(/\s+$/, "")
-      const next = rawLines[index + 1]
+      let lyricIndex = index + 1
+      if (rawLines[lyricIndex] !== undefined && !rawLines[lyricIndex].trim()) {
+        const afterBlank = rawLines[lyricIndex + 1]
+        if (
+          afterBlank !== undefined &&
+          afterBlank.trim() &&
+          !isChordLine(afterBlank) &&
+          !SECTION_LINE.test(afterBlank.trim()) &&
+          !afterBlank.trim().startsWith("#") &&
+          !CAPO_LINE.test(afterBlank.trim())
+        ) {
+          lyricIndex += 1
+        }
+      }
+      const next = rawLines[lyricIndex]
       if (
         next !== undefined &&
         next.trim() &&
@@ -152,7 +166,7 @@ export function parseSong(fileName: string, source: string): ParsedSong {
         !CAPO_LINE.test(next.trim())
       ) {
         lines.push({ type: "pair", chords, lyrics: next.replace(/\s+$/, "") })
-        index += 1
+        index = lyricIndex
       } else {
         lines.push({ type: "chords", chords })
       }

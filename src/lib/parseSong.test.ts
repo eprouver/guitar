@@ -33,6 +33,31 @@ Walking down the county road
   )
 })
 
+test("pairs a chord line with the lyric under a single blank line", () => {
+  const song = parseSong(
+    "blank-between.txt",
+    `Title: Blank Between
+
+G              C
+
+Walking down the county road
+
+Am
+
+Home again
+`,
+  )
+  assert.equal(
+    song.lines.some((line) => line.type === "pair" && line.chords.includes("G") && line.lyrics.includes("county road")),
+    true,
+  )
+  assert.equal(
+    song.lines.some((line) => line.type === "pair" && line.chords.includes("Am") && line.lyrics.includes("Home again")),
+    true,
+  )
+  assert.equal(song.lines.some((line) => line.type === "blank"), true)
+})
+
 test("parses inline ChordPro charts", () => {
   const song = parseSong(
     "late-shift.txt",
